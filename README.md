@@ -1,6 +1,6 @@
 # CodeCrafter
 
-A programming course that plays like a role-playing game. You walk a character across a map, every node is a coding challenge, and each chapter ends with a boss that only falls to code that actually runs.
+A programming course that plays like a role-playing game. Every node on the chapter map is a coding challenge, and each chapter ends with a boss that only falls to code that actually runs.
 
 Interface is Turkish. Challenge content exists for 23 languages, from Python and C to Haskell and Julia.
 
@@ -37,7 +37,7 @@ Body is `{ "code": "...", "tests": "..." }`; the response is `{ passed, error }`
 - **Leaderboard** — ranked by coins
 - **Economy** — coins, a shop, rewarded video and interstitial ads, Gumroad checkout, withdrawal requests
 - **Storage** — Turso (libSQL) in production, a local SQLite file in development
-- **Android** — Capacitor shell, APK built by GitHub Actions on every push
+- **Android** — Capacitor shell in `android/`
 
 ## Running locally
 
