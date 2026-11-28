@@ -4,7 +4,7 @@ A programming course that plays like a role-playing game. Every node on the chap
 
 Interface is Turkish. Challenge content exists for 23 languages, from Python and C to Haskell and Julia.
 
-**Live:** [codecrafter-chi.vercel.app](https://codecrafter-chi.vercel.app)
+**Demo:** [codecrafter-chi.vercel.app](https://codecrafter-chi.vercel.app) — an earlier build. The source here is the Monaco rewrite; see [Running locally](#running-locally).
 
 <img src="docs/shots/map.jpg" width="49%" alt="Chapter map — six chapters, three challenge nodes each, locked chapters greyed out"> <img src="docs/shots/challenge.jpg" width="49%" alt="Challenge screen — Monaco editor with line numbers, the challenge text and a run button">
 
