@@ -198,7 +198,7 @@ export default function HesabimModal({ onClose }: HesabimModalProps) {
 
           {!game.progress.isVIP && (
             <button onClick={async () => { await purchaseService.purchase('remove_ads'); game.setAdsEnabled(false) }} className="w-full text-left px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm hover:bg-white/10 transition">
-              🚫 Reklamlari Kaldir — $4.99
+              🚫 Reklamları Kaldır — $4.99
             </button>
           )}
 

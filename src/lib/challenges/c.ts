@@ -2,12 +2,12 @@ import { LangContentMap } from './types'
 
 export const C_LANG: LangContentMap = {
   'basics-1': {
-    startingCode: '#include <stdio.h>\n\nint main() {\n  int x;\n  // x degiskenine 5 degerini ata\n  printf("%d\\n", x);\n  return 0;\n}\n',
+    startingCode: '#include <stdio.h>\n\nint main() {\n  int x;\n  // x değişkenine 5 değerini ata\n  printf("%d\\n", x);\n  return 0;\n}\n',
     tests: `int x = 5;\nif (x != 5) { printf("x = 5 olmali"); return 1; }`,
     hint: 'x = 5;',
   },
   'basics-2': {
-    startingCode: '#include <stdio.h>\n\nint main() {\n  char ad[] = "Ali";\n  char soyad[] = "Yilmaz";\n  char tamAd[50];\n  // tamAd degiskenine ad ve soyad birlestir\n  printf("%s\\n", tamAd);\n  return 0;\n}\n',
+    startingCode: '#include <stdio.h>\n\nint main() {\n  char ad[] = "Ali";\n  char soyad[] = "Yilmaz";\n  char tamAd[50];\n  // tamAd değişkenine ad ve soyadı birleştir\n  printf("%s\\n", tamAd);\n  return 0;\n}\n',
     tests: `char ad[] = "Ali", soyad[] = "Yilmaz";\nchar tamAd[50];\nsprintf(tamAd, "%s %s", ad, soyad);\nif (strcmp(tamAd, "Ali Yilmaz") != 0) { printf("Ali Yilmaz olmali"); return 1; }`,
     hint: 'sprintf(tamAd, "%s %s", ad, soyad);',
   },
@@ -27,7 +27,7 @@ export const C_LANG: LangContentMap = {
     hint: 'for (int i = 0; i < 5; i++) { katlar[i] = sayilar[i] * 2; }',
   },
   'loops-3': {
-    startingCode: '#include <stdio.h>\n\nint main() {\n  int gerisayim[11];\n  int i = 10;\n  int idx = 0;\n  // while ile 10 dan 0 a geri say\n  for (int j = 0; j < 11; j++) printf("%d ", gerisayim[j]);\n  return 0;\n}\n',
+    startingCode: '#include <stdio.h>\n\nint main() {\n  int gerisayim[11];\n  int i = 10;\n  int idx = 0;\n  // geriye doğru sayım\n  for (int j = 0; j < 11; j++) printf("%d ", gerisayim[j]);\n  return 0;\n}\n',
     tests: `int gerisayim[11]; int i = 10; int idx = 0;\nwhile (i >= 0) { gerisayim[idx++] = i; i--; }\nif (gerisayim[0] != 10 || gerisayim[10] != 0) { printf("yanlis sayim"); return 1; }`,
     hint: 'while (i >= 0) { gerisayim[idx++] = i; i--; }',
   },
@@ -62,7 +62,7 @@ export const C_LANG: LangContentMap = {
     hint: 'int t = 0; for (int i = 0; i < n; i++) t += sayilar[i]; return t;',
   },
   'objects-1': {
-    startingCode: '#include <stdio.h>\n#include <string.h>\n\nstruct Kullanici { char isim[20]; int yas; char sehir[20]; };\n\nint main() {\n  struct Kullanici k;\n  // kullanici olustur\n  printf("%s\\n", k.isim);\n  return 0;\n}\n',
+    startingCode: '#include <stdio.h>\n#include <string.h>\n\nstruct Kullanici { char isim[20]; int yas; char sehir[20]; };\n\nint main() {\n  struct Kullanici k;\n  // kullanıcı oluştur\n  printf("%s\\n", k.isim);\n  return 0;\n}\n',
     tests: `struct Kullanici k = {"Ayse", 28, "Istanbul"};\nif (strcmp(k.isim,"Ayse")!=0) { printf("isim Ayse olmali"); return 1; }`,
     hint: 'struct Kullanici k = {"Ayse", 28, "Istanbul"};',
   },
@@ -92,7 +92,7 @@ export const C_LANG: LangContentMap = {
     hint: 'printf("Miyav!\\n");',
   },
   'boss-basics-0': {
-    startingCode: '#include <stdio.h>\n#include <stdbool.h>\n\nint main() {\n  char isim[20];\n  int yas;\n  bool aktif;\n  // degiskenleri tanimla\n  return 0;\n}\n',
+    startingCode: '#include <stdio.h>\n#include <stdbool.h>\n\nint main() {\n  char isim[20];\n  int yas;\n  bool aktif;\n  // değişkenleri tanımla\n  return 0;\n}\n',
     tests: `char isim[20]="Ahmet";int yas=25;bool aktif=true;\nif(strcmp(isim,"Ahmet")!=0)return 1;\nif(yas!=25)return 1;\nif(aktif!=true)return 1;`,
     hint: 'strcpy(isim,"Ahmet"); yas=25; aktif=true;',
   },
@@ -162,7 +162,7 @@ export const C_LANG: LangContentMap = {
     hint: '// C ile key-value transform zor',
   },
   'boss-objects-2': {
-    startingCode: '#include <stdio.h>\n#include <string.h>\n#include <stdbool.h>\n\nbool dogrula(char obj[][2][20], int n, char zorunlu[][20], int zn) {\n  // eksik alan kontrol\n  return true;\n}\n',
+    startingCode: '#include <stdio.h>\n#include <string.h>\n#include <stdbool.h>\n\nbool dogrula(char obj[][2][20], int n, char zorunlu[][20], int zn) {\n  // eksik alan kontrolü\n  return true;\n}\n',
     tests: `// struct ile basit kontrol\nprintf("test");return 0;`,
     hint: '// C ile dogrulama icin struct alan karsilastirmasi',
   },

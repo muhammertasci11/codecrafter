@@ -1,12 +1,12 @@
 import { LangContentMap } from './types'
 
 export const CSS_LANG: LangContentMap = {
-  'basics-1': { startingCode: '/* x=5 stilini tanimla */\n#x {\n  \n}\n', tests: '', hint: '#x { font-size: 5px; }' },
+  'basics-1': { startingCode: '/* x=5 stilini tanımla */\n#x {\n  \n}\n', tests: '', hint: '#x { font-size: 5px; }' },
   'basics-2': { startingCode: "/* 'Ali Yilmaz' birlestir */\n#tamAd::before {\n  content: ;\n}\n", tests: '', hint: "#tamAd::before { content: 'Ali Yilmaz'; }" },
   'basics-3': { startingCode: '/* 7 tek mi cift mi? */\n#sayi.tek {\n  color: blue;\n}\n#sayi.cift {\n  color: red;\n}\n', tests: '', hint: '#sayi.tek { color: blue; } /* class="tek" ile kullan */' },
   'loops-1': { startingCode: '/* 1den 5e kadar liste stilleri */\nli:nth-child(1) {}\nli:nth-child(2) {}\nli:nth-child(3) {}\nli:nth-child(4) {}\nli:nth-child(5) {}\n', tests: '', hint: 'li { margin: 5px; } @for $i from 1 through 5 { li:nth-child(#{$i}) { } }' },
   'loops-2': { startingCode: '/* sayilari 2 ile carp */\n#katlar li {\n  \n}\n', tests: '', hint: '#katlar li { width: calc(attr(data-value) * 2px); }' },
-  'loops-3': { startingCode: '/* 10dan 0a geri say */\n#gerisayim span {\n  \n}\n', tests: '', hint: '#gerisayim span { display: inline; } /* JavaScript ile DOM */' },
+  'loops-3': { startingCode: '/* geriye doğru sayım */\n#gerisayim span {\n  \n}\n', tests: '', hint: '#gerisayim span { display: inline; } /* JavaScript ile DOM */' },
   'functions-1': { startingCode: '/* 3+4=7 */\n#sonuc {\n  \n}\n', tests: '', hint: '#sonuc::after { content: \'7\'; }' },
   'functions-2': { startingCode: '/* cift sayilari vurgula */\nli:nth-child(even) {\n  \n}\n', tests: '', hint: 'li:nth-child(even) { background: yellow; }' },
   'functions-3': { startingCode: '/* 1,2,3 kareleri */\n.kare {\n  \n}\n', tests: '', hint: '.kare { transform: scale(2); }' },

@@ -1,12 +1,12 @@
 import { LangContentMap } from './types'
 
 export const PYTHON: LangContentMap = {
-  'basics-1': { startingCode: '# x degiskenini tanimla ve 5 degerini ata\n', tests: "if 'x' not in dir(): raise Exception('x tanimlanmamis')\nif x != 5: raise Exception(f'x = {x}, beklenen: 5')", hint: 'x = 5' },
+  'basics-1': { startingCode: '# x değişkenini tanımla ve 5 değerini ata\n', tests: "if 'x' not in dir(): raise Exception('x tanimlanmamis')\nif x != 5: raise Exception(f'x = {x}, beklenen: 5')", hint: 'x = 5' },
   'basics-2': { startingCode: 'ad = "Ali"\nsoyad = "Yilmaz"\ntamAd = None\n# birlestir\nprint(tamAd)\n', tests: "t=ad+' '+soyad;raise '' if t!='Ali Yilmaz'", hint: "tamAd = ad + ' ' + soyad" },
   'basics-3': { startingCode: 'sayi = 7\nsonuc = None\n# tek/cift\nprint(sonuc)\n', tests: "s='cift' if sayi%2==0 else 'tek';raise '' if s!='tek'", hint: "sonuc = 'cift' if sayi % 2 == 0 else 'tek'" },
   'loops-1': { startingCode: 'toplam = 0\nfor i in range(1,6):\n    toplam += i\nprint(toplam)\n', tests: 't=0;t=sum(range(1,6));raise "" if t!=15', hint: 'for i in range(1,6): toplam += i' },
   'loops-2': { startingCode: 'sayilar = [1,2,3,4,5]\nkatlar = []\n# *2\nprint(katlar)\n', tests: 'k=[s*2 for s in sayilar];raise "" if k[0]!=2', hint: 'katlar = [s * 2 for s in sayilar]' },
-  'loops-3': { startingCode: 'gerisayim = []\ni = 10\n# while geri say\nprint(gerisayim)\n', tests: 'g=[];i=10;exec("while i>=0: g.append(i); i-=1");raise "" if len(g)!=11', hint: 'while i >= 0: gerisayim.append(i); i -= 1' },
+  'loops-3': { startingCode: 'gerisayim = []\ni = 10\n# geri sayım\nprint(gerisayim)\n', tests: 'g=[];i=10;exec("while i>=0: g.append(i); i-=1");raise "" if len(g)!=11', hint: 'while i >= 0: gerisayim.append(i); i -= 1' },
   'functions-1': { startingCode: 'def topla(a,b):\n    return 0\nprint(topla(3,4))\n', tests: 'raise "" if topla(3,4)!=7', hint: 'return a + b' },
   'functions-2': { startingCode: 'def ciftleriBul(sayilar):\n    return []\n', tests: 'r=ciftleriBul([1,2,3,4,5,6]);raise "" if len(r)!=3', hint: 'return [s for s in sayilar if s % 2 == 0]' },
   'functions-3': { startingCode: 'def haritala(dizi, islem):\n    return []\n', tests: 'r=haritala([1,2,3],lambda x:x*x);raise "" if r[0]!=1', hint: 'return [islem(x) for x in dizi]' },

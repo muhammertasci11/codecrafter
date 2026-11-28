@@ -6,7 +6,7 @@ export const PERL: LangContentMap = {
   'basics-3': { startingCode: 'my $sayi = 7; my $sonuc;\n# tek/cift\nprint $sonuc;\n', tests: 'my $s=$sayi%2==0?"cift":"tek";if($s ne "tek"){die ""}', hint: 'my $sonuc = $sayi % 2 == 0 ? "cift" : "tek";' },
   'loops-1': { startingCode: 'my $toplam = 0;\nfor my $i (1..5){$toplam+=$i}\nprint $toplam;\n', tests: 'my $t=0;for my $i(1..5){$t+=$i}if($t!=15){die ""}', hint: 'for my $i (1..5){$toplam+=$i}' },
   'loops-2': { startingCode: 'my @sayilar = (1,2,3,4,5);\nmy @katlar;\n# *2\nprint "@katlar";\n', tests: 'my @k=map{$_*2}@sayilar;if($k[0]!=2){die ""}', hint: 'my @katlar = map { $_ * 2 } @sayilar;' },
-  'loops-3': { startingCode: 'my @gerisayim;\nmy $i = 10;\n# while geri say\nprint "@gerisayim";\n', tests: 'my @g;my $i=10;while($i>=0){push(@g,$i);$i--}if(scalar(@g)!=11){die ""}', hint: 'while($i>=0){push(@gerisayim,$i);$i--}' },
+  'loops-3': { startingCode: 'my @gerisayim;\nmy $i = 10;\n# geri sayım\nprint "@gerisayim";\n', tests: 'my @g;my $i=10;while($i>=0){push(@g,$i);$i--}if(scalar(@g)!=11){die ""}', hint: 'while($i>=0){push(@gerisayim,$i);$i--}' },
   'functions-1': { startingCode: 'sub topla {my($a,$b)=@_;return 0}\nprint topla(3,4);\n', tests: 'if(topla(3,4)!=7){die ""}', hint: '$a + $b' },
   'functions-2': { startingCode: 'sub ciftleriBul {my @s=@_;return ()}\n', tests: 'my @r=ciftleriBul(1,2,3,4,5,6);if(scalar(@r)!=3){die ""}', hint: 'grep { $_ % 2 == 0 } @s' },
   'functions-3': { startingCode: 'sub haritala {my($d,$i)=@_;return ()}\n', tests: 'my @r=haritala([1,2,3],sub{$_[0]*$_[0]});if($r[0]!=1){die ""}', hint: 'map { &$i($_) } @$d' },

@@ -2,7 +2,7 @@ import { LangContentMap } from './types'
 
 export const RUST: LangContentMap = {
   'basics-1': {
-    startingCode: 'fn main() {\n  let mut x: i32;\n  // x degiskenine 5 degerini ata\n  println!("{}", x);\n}\n',
+    startingCode: 'fn main() {\n  let mut x: i32;\n  // x değişkenine 5 değerini ata\n  println!("{}", x);\n}\n',
     tests: `let x = 5;\nif x != 5 { panic!("x = 5 olmali") }`,
     hint: 'let x = 5;',
   },
@@ -27,7 +27,7 @@ export const RUST: LangContentMap = {
     hint: 'let katlar: Vec<i32> = sayilar.iter().map(|s| s * 2).collect();',
   },
   'loops-3': {
-    startingCode: 'fn main() {\n  let mut gerisayim = vec![];\n  let mut i = 10;\n  // while ile 10 dan 0 a geri say\n  println!("{:?}", gerisayim);\n}\n',
+    startingCode: 'fn main() {\n  let mut gerisayim = vec![];\n  let mut i = 10;\n  // geriye doğru sayım\n  println!("{:?}", gerisayim);\n}\n',
     tests: `let mut gerisayim=vec![];let mut i=10;\nwhile i>=0{gerisayim.push(i);i-=1}\nif gerisayim[0]!=10||gerisayim[10]!=0{panic!("yanlis sayim")}`,
     hint: 'while i >= 0 { gerisayim.push(i); i -= 1 }',
   },
@@ -62,7 +62,7 @@ export const RUST: LangContentMap = {
     hint: 'sayilar.iter().sum()',
   },
   'objects-1': {
-    startingCode: 'struct Kullanici {\n  isim: String,\n  yas: i32,\n  sehir: String,\n}\n\nfn main() {\n  let k = Kullanici { isim: String::new(), yas: 0, sehir: String::new() };\n  // kullanici olustur\n  println!("{}", k.isim);\n}\n',
+    startingCode: 'struct Kullanici {\n  isim: String,\n  yas: i32,\n  sehir: String,\n}\n\nfn main() {\n  let k = Kullanici { isim: String::new(), yas: 0, sehir: String::new() };\n  // kullanıcı oluştur\n  println!("{}", k.isim);\n}\n',
     tests: `let k = Kullanici { isim: "Ayse".into(), yas: 28, sehir: "Istanbul".into() };\nif k.isim != "Ayse" { panic!("isim Ayse olmali") }`,
     hint: 'let k = Kullanici { isim: "Ayse".into(), yas: 28, sehir: "Istanbul".into() }',
   },
@@ -92,7 +92,7 @@ export const RUST: LangContentMap = {
     hint: '"Miyav!"',
   },
   'boss-basics-0': {
-    startingCode: 'fn main() {\n  let isim: &str;\n  let yas: i32;\n  let aktif: bool;\n  // degiskenleri tanimla\n}\n',
+    startingCode: 'fn main() {\n  let isim: &str;\n  let yas: i32;\n  let aktif: bool;\n  // değişkenleri tanımla\n}\n',
     tests: `let(isim,yas,aktif)=("Ahmet",25,true);\nif isim!="Ahmet"||yas!=25||aktif!=true{panic!("degiskenler yanlis")}`,
     hint: 'let (isim, yas, aktif) = ("Ahmet", 25, true);',
   },
@@ -162,7 +162,7 @@ export const RUST: LangContentMap = {
     hint: 'obj.into_iter().map(|(k,v)| (kurallar.get(&k).unwrap_or(&k).clone(), v)).collect()',
   },
   'boss-objects-2': {
-    startingCode: 'use std::collections::HashMap;\n\nfn dogrula(obj: HashMap<String,String>, zorunlu: Vec<&str>) -> Result<bool, String> {\n  // eksik alan varsa hata dondur\n  Ok(true)\n}\n',
+    startingCode: 'use std::collections::HashMap;\n\nfn dogrula(obj: HashMap<String,String>, zorunlu: Vec<&str>) -> Result<bool, String> {\n  // eksik alan varsa hata döndür\n  Ok(true)\n}\n',
     tests: `let mut o=HashMap::new();o.insert("isim".into(),"Ali".into());o.insert("email".into(),"a@t.com".into());\nlet r=dogrula(o,vec!["isim","email"]);if r!=Ok(true){panic!("true olmali")}`,
     hint: 'for a in zorunlu { if !obj.contains_key(a) { return Err(format!("Eksik alan: {}", a)) } }; Ok(true)',
   },

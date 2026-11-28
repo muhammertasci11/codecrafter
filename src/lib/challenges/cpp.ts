@@ -2,13 +2,13 @@ import { LangContentMap } from './types'
 
 export const CPP: LangContentMap = {
   'basics-1': {
-    startingCode: '#include <iostream>\nusing namespace std;\n\nint main() {\n  int x;\n  // x degiskenine 5 degerini ata\n  cout << x << endl;\n  return 0;\n}\n',
+    startingCode: '#include <iostream>\nusing namespace std;\n\nint main() {\n  int x;\n  // x değişkenine 5 değerini ata\n  cout << x << endl;\n  return 0;\n}\n',
     tests: `int x = 5;
 if (x != 5) throw runtime_error("x = 5 olmali");`,
     hint: 'int x = 5;',
   },
   'basics-2': {
-    startingCode: '#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n  string ad = "Ali";\n  string soyad = "Yilmaz";\n  string tamAd;\n  // tamAd degiskenine ad ve soyad birlestir\n  cout << tamAd << endl;\n  return 0;\n}\n',
+    startingCode: '#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n  string ad = "Ali";\n  string soyad = "Yilmaz";\n  string tamAd;\n  // tamAd değişkenine ad ve soyadı birleştir\n  cout << tamAd << endl;\n  return 0;\n}\n',
     tests: `string ad = "Ali", soyad = "Yilmaz";
 string tamAd = ad + " " + soyad;
 if (tamAd != "Ali Yilmaz") throw runtime_error("tamAd = 'Ali Yilmaz' olmali");`,
@@ -38,7 +38,7 @@ if (katlar[0] != 2 || katlar[4] != 10) throw runtime_error("katlar yanlis");`,
     hint: 'for (int s : sayilar) { katlar.push_back(s * 2); }',
   },
   'loops-3': {
-    startingCode: '#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n  vector<int> gerisayim;\n  int i = 10;\n  // while ile 10 dan 0 a geri say\n  for (int g : gerisayim) cout << g << " ";\n  return 0;\n}\n',
+    startingCode: '#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n  vector<int> gerisayim;\n  int i = 10;\n  // geriye doğru sayım\n  for (int g : gerisayim) cout << g << " ";\n  return 0;\n}\n',
     tests: `vector<int> gerisayim;
 int i = 10;
 while (i >= 0) { gerisayim.push_back(i); i--; }
@@ -88,7 +88,7 @@ if (diziTopla({}) != 0) throw runtime_error("bos dizi 0 olmali");`,
     hint: 'return accumulate(sayilar.begin(), sayilar.end(), 0);',
   },
   'objects-1': {
-    startingCode: '#include <iostream>\n#include <string>\n#include <map>\nusing namespace std;\n\nint main() {\n  map<string, string> kullanici;\n  // kullanici nesnesini olustur: isim=Ayse, yas=28, sehir=Istanbul\n  cout << kullanici["isim"] << endl;\n  return 0;\n}\n',
+    startingCode: '#include <iostream>\n#include <string>\n#include <map>\nusing namespace std;\n\nint main() {\n  map<string, string> kullanici;\n  // kullanıcı nesnesini oluştur: isim=Ayse, yas=28, sehir=Istanbul\n  cout << kullanici["isim"] << endl;\n  return 0;\n}\n',
     tests: `map<string,string> kullanici = {{"isim","Ayse"},{"yas","28"},{"sehir","Istanbul"}};
 if (kullanici["isim"] != "Ayse") throw runtime_error("isim Ayse olmali");`,
     hint: 'kullanici = {{"isim","Ayse"},{"yas","28"},{"sehir","Istanbul"}};',
@@ -130,7 +130,7 @@ if (k.sesCikar() != "Miyav!") throw runtime_error("Miyav! demeli");`,
     hint: 'Kedi(string i) : Hayvan(i) {} string sesCikar() override { return "Miyav!"; }',
   },
   'boss-basics-0': {
-    startingCode: '#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n  string isim;\n  int yas;\n  bool aktif;\n  // degiskenleri tanimla\n  return 0;\n}\n',
+    startingCode: '#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n  string isim;\n  int yas;\n  bool aktif;\n  // değişkenleri tanımla\n  return 0;\n}\n',
     tests: `string isim = "Ahmet"; int yas = 25; bool aktif = true;
 if (isim != "Ahmet") throw runtime_error("isim = Ahmet olmali");
 if (yas != 25) throw runtime_error("yas = 25 olmali");
@@ -225,7 +225,7 @@ if (r[\"age\"] != "25") throw runtime_error("age = 25 olmali");`,
     hint: 'map<string,string> s; for (auto& p : obj) { string k = kurallar.count(p.first) ? kurallar[p.first] : p.first; s[k] = p.second; } return s;',
   },
   'boss-objects-2': {
-    startingCode: '#include <iostream>\n#include <map>\n#include <vector>\n#include <string>\nusing namespace std;\n\nbool dogrula(map<string, string> obj, vector<string> zorunluAlanlar) {\n  // eksik alan varsa hata firlat\n  return true;\n}\n',
+    startingCode: '#include <iostream>\n#include <map>\n#include <vector>\n#include <string>\nusing namespace std;\n\nbool dogrula(map<string, string> obj, vector<string> zorunluAlanlar) {\n  // eksik alan varsa hata fırlat\n  return true;\n}\n',
     tests: `bool r = dogrula({{\"isim\",\"Ali\"},{\"email\",\"a@t.com\"}}, {\"isim\",\"email\"});
 if (!r) throw runtime_error("true donmeli");
 try { dogrula({{\"isim\",\"Ali\"}}, {\"isim\",\"email\"}); throw 0; }

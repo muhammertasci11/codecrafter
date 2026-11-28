@@ -6,7 +6,7 @@ export const R_LANG: LangContentMap = {
   'basics-3': { startingCode: 'sayi <- 7\nsonuc <- NULL\n# tek/cift\nprint(sonuc)\n', tests: 's<-ifelse(sayi%%2==0,"cift","tek");if(s!="tek")stop("")', hint: 'sonuc <- ifelse(sayi %% 2 == 0, "cift", "tek")' },
   'loops-1': { startingCode: 'toplam <- 0\nfor(i in 1:5){toplam <- toplam + i}\nprint(toplam)\n', tests: 't<-0;for(i in 1:5)t<-t+i;if(t!=15)stop("")', hint: 'for(i in 1:5){toplam <- toplam + i}' },
   'loops-2': { startingCode: 'sayilar <- c(1,2,3,4,5)\nkatlar <- c()\n# *2\nprint(katlar)\n', tests: 'k<-sayilar*2;if(k[1]!=2)stop("")', hint: 'katlar <- sayilar * 2' },
-  'loops-3': { startingCode: 'gerisayim <- c()\ni <- 10\n# while geri say\nprint(gerisayim)\n', tests: 'g<-c();i<-10;while(i>=0){g<-c(g,i);i<-i-1};if(length(g)!=11)stop("")', hint: 'while(i>=0){gerisayim<-c(gerisayim,i);i<-i-1}' },
+  'loops-3': { startingCode: 'gerisayim <- c()\ni <- 10\n# geri sayım\nprint(gerisayim)\n', tests: 'g<-c();i<-10;while(i>=0){g<-c(g,i);i<-i-1};if(length(g)!=11)stop("")', hint: 'while(i>=0){gerisayim<-c(gerisayim,i);i<-i-1}' },
   'functions-1': { startingCode: 'topla <- function(a,b){return(0)}\nprint(topla(3,4))\n', tests: 'if(topla(3,4)!=7)stop("")', hint: 'a + b' },
   'functions-2': { startingCode: 'ciftleriBul <- function(sayilar){c()}\n', tests: 'r<-ciftleriBul(c(1,2,3,4,5,6));if(length(r)!=3)stop("")', hint: 'sayilar[sayilar %% 2 == 0]' },
   'functions-3': { startingCode: 'haritala <- function(dizi, islem){c()}\n', tests: 'r<-haritala(c(1,2,3),function(x)x*x);if(r[1]!=1)stop("")', hint: 'sapply(dizi, islem)' },

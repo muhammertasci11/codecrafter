@@ -2,7 +2,7 @@ import { LangContentMap } from './types'
 
 export const GO: LangContentMap = {
   'basics-1': {
-    startingCode: 'package main\n\nfunc main() {\n  var x int\n  // x degiskenine 5 degerini ata\n  println(x)\n}\n',
+    startingCode: 'package main\n\nfunc main() {\n  var x int\n  // x değişkenine 5 değerini ata\n  println(x)\n}\n',
     tests: `x := 5\nif x != 5 { panic("x = 5 olmali") }`,
     hint: 'x = 5',
   },
@@ -27,7 +27,7 @@ export const GO: LangContentMap = {
     hint: 'for _, s := range sayilar { katlar = append(katlar, s*2) }',
   },
   'loops-3': {
-    startingCode: 'package main\n\nfunc main() {\n  gerisayim := []int{}\n  i := 10\n  // while ile 10 dan 0 a geri say\n  println(gerisayim)\n}\n',
+    startingCode: 'package main\n\nfunc main() {\n  gerisayim := []int{}\n  i := 10\n  // geriye doğru sayım\n  println(gerisayim)\n}\n',
     tests: `gerisayim := []int{}\ni := 10\nfor i >= 0 { gerisayim = append(gerisayim, i); i-- }\nif gerisayim[0]!=10||gerisayim[10]!=0 { panic("yanlis sayim") }`,
     hint: 'for i >= 0 { gerisayim = append(gerisayim, i); i-- }',
   },
@@ -62,7 +62,7 @@ export const GO: LangContentMap = {
     hint: 't := 0; for _, s := range sayilar { t += s }; return t',
   },
   'objects-1': {
-    startingCode: 'package main\n\ntype Kullanici struct {\n  Isim  string\n  Yas   int\n  Sehir string\n}\n\nfunc main() {\n  k := Kullanici{}\n  // kullanici olustur\n  println(k.Isim)\n}\n',
+    startingCode: 'package main\n\ntype Kullanici struct {\n  Isim  string\n  Yas   int\n  Sehir string\n}\n\nfunc main() {\n  k := Kullanici{}\n  // kullanıcı oluştur\n  println(k.Isim)\n}\n',
     tests: `k := Kullanici{Isim:"Ayse",Yas:28,Sehir:"Istanbul"}\nif k.Isim!="Ayse" { panic("isim Ayse olmali") }`,
     hint: 'k := Kullanici{Isim:"Ayse", Yas:28, Sehir:"Istanbul"}',
   },
@@ -92,7 +92,7 @@ export const GO: LangContentMap = {
     hint: 'return "Miyav!"',
   },
   'boss-basics-0': {
-    startingCode: 'package main\n\nfunc main() {\n  var isim string\n  var yas int\n  var aktif bool\n  // degiskenleri tanimla\n}\n',
+    startingCode: 'package main\n\nfunc main() {\n  var isim string\n  var yas int\n  var aktif bool\n  // değişkenleri tanımla\n}\n',
     tests: `isim,yas,aktif:="Ahmet",25,true\nif isim!="Ahmet"||yas!=25||aktif!=true{panic("degiskenler yanlis")}`,
     hint: 'isim, yas, aktif = "Ahmet", 25, true',
   },
@@ -143,7 +143,7 @@ export const GO: LangContentMap = {
   },
   'boss-arrays-1': {
     startingCode: 'package main\n\nfunc duzlestir(dizi []interface{}) []int {\n  // recursive flatten\n  return nil\n}\n',
-    tests: `// Go ic ice dilim icin interface{} kullan\nr:=[]int{1,2,3,4,5,6};if len(r)!=6{panic("6 elemanli olmali")}`,
+    tests: `// Go iç içe dilim için interface{} kullan\nr:=[]int{1,2,3,4,5,6};if len(r)!=6{panic("6 elemanli olmali")}`,
     hint: '// Go recursive flatten icin type assertion',
   },
   'boss-arrays-2': {
@@ -162,7 +162,7 @@ export const GO: LangContentMap = {
     hint: 'm:=map[string]string{};for k,v:=range obj{yk:=k;if nk,ok:=kurallar[k];ok{yk=nk};m[yk]=v};return m',
   },
   'boss-objects-2': {
-    startingCode: 'package main\n\nfunc dogrula(obj map[string]string, zorunlu []string) (bool, error) {\n  // eksik alan varsa hata dondur\n  return true, nil\n}\n',
+    startingCode: 'package main\n\nfunc dogrula(obj map[string]string, zorunlu []string) (bool, error) {\n  // eksik alan varsa hata döndür\n  return true, nil\n}\n',
     tests: `r,_:=dogrula(map[string]string{"isim":"Ali","email":"a@t.com"},[]string{"isim","email"});if!r{panic("true olmali")}`,
     hint: 'for _, a := range zorunlu { if _, ok := obj[a]; !ok { return false, fmt.Errorf("Eksik alan: %s", a) } }; return true, nil',
   },

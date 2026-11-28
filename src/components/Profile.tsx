@@ -129,7 +129,7 @@ export default function Profile({ onClose }: ProfileProps) {
                   onClick={handleRemoveAds}
                   className="w-full text-left px-4 py-3 rounded-[var(--radius-md)] bg-white/5 border border-[var(--glass-border)] text-sm hover:bg-white/10 transition mb-2"
                 >
-                  🚫 Reklamlari Kaldir — $4.99
+                  🚫 Reklamları Kaldır — $4.99
                 </button>
                 <label className="flex items-center gap-1 text-xs text-[var(--text-muted)]">
                   <input

@@ -1,12 +1,12 @@
 import { LangContentMap } from './types'
 
 export const SQL: LangContentMap = {
-  'basics-1': { startingCode: '-- x sutununu 5 degeriyle sec\nSELECT ;\n', tests: '', hint: 'SELECT 5 AS x;' },
+  'basics-1': { startingCode: '-- x sütununu 5 değeriyle seç\nSELECT ;\n', tests: '', hint: 'SELECT 5 AS x;' },
   'basics-2': { startingCode: "SELECT 'Ali' AS ad, 'Yilmaz' AS soyad;\n-- birlestir\n", tests: '', hint: "SELECT ad || ' ' || soyad AS tamAd FROM (SELECT 'Ali' AS ad, 'Yilmaz' AS soyad) t;" },
   'basics-3': { startingCode: '-- 7 tek mi cift mi?\nSELECT ;\n', tests: '', hint: "SELECT CASE WHEN 7 % 2 = 0 THEN 'cift' ELSE 'tek' END AS sonuc;" },
   'loops-1': { startingCode: '-- 1den 5e kadar topla\nSELECT ;\n', tests: '', hint: 'SELECT SUM(generate_series) FROM generate_series(1,5);' },
   'loops-2': { startingCode: '-- sayilari 2 ile carp\nSELECT * FROM (VALUES (1),(2),(3),(4),(5)) AS t(s);\n', tests: '', hint: 'SELECT s * 2 AS kat FROM (VALUES (1),(2),(3),(4),(5)) AS t(s);' },
-  'loops-3': { startingCode: '-- 10dan 0a geri say\nSELECT ;\n', tests: '', hint: 'SELECT generate_series FROM generate_series(10,0,-1);' },
+  'loops-3': { startingCode: '-- geriye doğru sayım\nSELECT ;\n', tests: '', hint: 'SELECT generate_series FROM generate_series(10,0,-1);' },
   'functions-1': { startingCode: 'CREATE OR REPLACE FUNCTION topla(a INT, b INT) RETURNS INT AS $$\n  BEGIN\n    RETURN 0;\n  END;\n$$ LANGUAGE plpgsql;\nSELECT topla(3,4);\n', tests: '', hint: 'RETURN a + b;' },
   'functions-2': { startingCode: '-- cift sayilari bul\nSELECT * FROM (VALUES (1),(2),(3),(4),(5),(6)) AS t(s) WHERE ;\n', tests: '', hint: 'WHERE s % 2 = 0' },
   'functions-3': { startingCode: '-- haritala: her sayinin karesi\nSELECT s, s*s AS kare FROM (VALUES (1),(2),(3)) AS t(s);\n', tests: '', hint: 'SELECT islem(s) FROM dizi;' },

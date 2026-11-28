@@ -6,7 +6,7 @@ export const JULIA: LangContentMap = {
   'basics-3': { startingCode: 'sayi = 7\nsonuc = nothing\n# tek/cift\nprintln(sonuc)\n', tests: 's=sayi%2==0 ? "cift" : "tek";if s!="tek" error("") end', hint: 'sonuc = sayi % 2 == 0 ? "cift" : "tek"' },
   'loops-1': { startingCode: 'toplam = 0\nfor i in 1:5\n  global toplam += i\nend\nprintln(toplam)\n', tests: 't=0;for i in 1:5 t+=i end;if t!=15 error("") end', hint: 'for i in 1:5 toplam += i end' },
   'loops-2': { startingCode: 'sayilar = [1,2,3,4,5]\nkatlar = []\n# *2\nprintln(katlar)\n', tests: 'k=[s*2 for s in sayilar];if k[1]!=2 error("") end', hint: 'katlar = [s * 2 for s in sayilar]' },
-  'loops-3': { startingCode: 'gerisayim = []\ni = 10\n# while geri say\nprintln(gerisayim)\n', tests: 'g=[];i=10;while i>=0 push!(g,i);i-=1 end;if length(g)!=11 error("") end', hint: 'while i >= 0 push!(gerisayim, i); i -= 1 end' },
+  'loops-3': { startingCode: 'gerisayim = []\ni = 10\n# geri sayım\nprintln(gerisayim)\n', tests: 'g=[];i=10;while i>=0 push!(g,i);i-=1 end;if length(g)!=11 error("") end', hint: 'while i >= 0 push!(gerisayim, i); i -= 1 end' },
   'functions-1': { startingCode: 'function topla(a,b) return 0 end\nprintln(topla(3,4))\n', tests: 'if topla(3,4)!=7 error("") end', hint: 'a + b' },
   'functions-2': { startingCode: 'function ciftleriBul(sayilar) return [] end\n', tests: 'r=ciftleriBul([1,2,3,4,5,6]);if length(r)!=3 error("") end', hint: '[s for s in sayilar if s % 2 == 0]' },
   'functions-3': { startingCode: 'function haritala(dizi, islem) return [] end\n', tests: 'r=haritala([1,2,3], x->x*x);if r[1]!=1 error("") end', hint: '[islem(x) for x in dizi]' },

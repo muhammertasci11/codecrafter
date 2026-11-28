@@ -6,7 +6,7 @@ export const RUBY: LangContentMap = {
   'basics-3': { startingCode: 'sayi = 7\nsonuc = nil\n# tek/cift\nputs sonuc\n', tests: 's=sayi%2==0?"cift":"tek";raise "" if s!="tek"', hint: 'sonuc = sayi % 2 == 0 ? "cift" : "tek"' },
   'loops-1': { startingCode: 'toplam = 0\nfor i in 1..5\n  toplam += i\nend\nputs toplam\n', tests: 't=0;(1..5).each{|i|t+=i};raise "" if t!=15', hint: 'for i in 1..5 do toplam += i end' },
   'loops-2': { startingCode: 'sayilar = [1,2,3,4,5]\nkatlar = []\n# *2\nputs katlar.inspect\n', tests: 'k=sayilar.map{|s|s*2};raise "" if k[0]!=2', hint: 'katlar = sayilar.map { |s| s * 2 }' },
-  'loops-3': { startingCode: 'gerisayim = []\ni = 10\n# while geri say\nputs gerisayim.inspect\n', tests: 'g=[];i=10;while i>=0 do g<<i;i-=1 end;raise "" if g.length!=11', hint: 'while i >= 0 do gerisayim << i; i -= 1 end' },
+  'loops-3': { startingCode: 'gerisayim = []\ni = 10\n# geri sayım\nputs gerisayim.inspect\n', tests: 'g=[];i=10;while i>=0 do g<<i;i-=1 end;raise "" if g.length!=11', hint: 'while i >= 0 do gerisayim << i; i -= 1 end' },
   'functions-1': { startingCode: 'def topla(a,b)\n  return 0\nend\nputs topla(3,4)\n', tests: 'raise "" if topla(3,4)!=7', hint: 'a + b' },
   'functions-2': { startingCode: 'def ciftleriBul(sayilar)\n  []\nend\n', tests: 'r=ciftleriBul([1,2,3,4,5,6]);raise "" if r.length!=3', hint: 'sayilar.select { |s| s % 2 == 0 }' },
   'functions-3': { startingCode: 'def haritala(dizi, islem)\n  []\nend\n', tests: 'r=haritala([1,2,3]){|x|x*x};raise "" if r[0]!=1', hint: 'dizi.map(&islem)' },

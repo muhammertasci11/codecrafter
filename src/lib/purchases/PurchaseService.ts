@@ -9,7 +9,7 @@ export interface ProductInfo {
 }
 
 export const PRODUCTS: Record<ProductId, ProductInfo> = {
-  remove_ads: { id: 'remove_ads', name: 'Reklamlari Kaldir', price: 4.99, currency: 'USD', description: 'Tum reklamlari tek seferlik kaldir' },
+  remove_ads: { id: 'remove_ads', name: 'Reklamları Kaldır', price: 4.99, currency: 'USD', description: 'Tum reklamlari tek seferlik kaldir' },
   energy_5: { id: 'energy_5', name: '5 Enerji', price: 0.99, currency: 'USD', description: '5 enerji paketi' },
   energy_20: { id: 'energy_20', name: '20 Enerji', price: 2.99, currency: 'USD', description: '20 enerji paketi' },
   energy_unlimited: { id: 'energy_unlimited', name: 'Sinirsiz Enerji', price: 4.99, currency: 'USD', description: 'Sinirsiz enerji (7 gun)' },
