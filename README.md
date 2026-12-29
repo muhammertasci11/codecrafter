@@ -57,6 +57,10 @@ Next.js · React · TypeScript · Monaco · Capacitor · Turso · Tailwind
 
 The three execution routes run submitted code on the server process. A Node `vm` context is not a security boundary and a child process is not one either, so this deployment is meant for a trusted audience. Putting a container or a third-party execution service behind those routes is the work that remains before it can be opened to the public.
 
+## Author
+
+[Muhammer Taşçı](https://muhammertasci11.github.io/) — software developer, mechatronics engineering student.
+
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT - see [LICENSE](LICENSE).
