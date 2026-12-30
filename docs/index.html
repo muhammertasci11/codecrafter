@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CodeCrafter — a programming course that plays like an RPG</title>
+<meta name="description" content="CodeCrafter is a programming course that plays like an RPG: six chapters, 18 challenges and six three-stage bosses, solved in a Monaco editor that runs your code against real tests." />
+<meta name="theme-color" content="#070714" />
+<meta name="author" content="Muhammer Taşçı" />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<link rel="canonical" href="https://muhammertasci11.github.io/codecrafter/" />
+<link rel="me" href="https://github.com/muhammertasci11" />
+<link rel="icon" type="image/png" href="icon.png" />
+<link rel="apple-touch-icon" href="icon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="CodeCrafter" />
+<meta property="og:url" content="https://muhammertasci11.github.io/codecrafter/" />
+<meta property="og:title" content="CodeCrafter — Learn to Code, Defeat the Bugs" />
+<meta property="og:description" content="A programming course that plays like an RPG. Six chapters, 18 challenges, six three-stage bosses and a real editor that runs your code." />
+<meta property="og:image" content="https://muhammertasci11.github.io/codecrafter/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="CodeCrafter — a programming course that plays like an RPG. A code editor with a solved challenge and a boss health bar." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="CodeCrafter — Learn to Code, Defeat the Bugs" />
+<meta name="twitter:description" content="Six chapters, 18 challenges, six three-stage bosses. Write real code, run it against real tests, beat the boss." />
+<meta name="twitter:image" content="https://muhammertasci11.github.io/codecrafter/og.png" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://muhammertasci11.github.io/codecrafter/#website",
+      "url": "https://muhammertasci11.github.io/codecrafter/",
+      "name": "CodeCrafter",
+      "description": "A programming course that plays like an RPG.",
+      "inLanguage": ["en", "tr"],
+      "author": { "@id": "https://muhammertasci11.github.io/#person" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "CodeCrafter",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web, Android",
+      "url": "https://muhammertasci11.github.io/codecrafter/",
+      "codeRepository": "https://github.com/muhammertasci11/codecrafter",
+      "license": "https://github.com/muhammertasci11/codecrafter/blob/master/LICENSE",
+      "description": "A programming learning RPG: 6 chapters, 18 challenges, 6 three-stage bosses and challenge content for 24 programming languages, edited in Monaco.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": { "@id": "https://muhammertasci11.github.io/#person" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://muhammertasci11.github.io/#person",
+      "name": "Muhammer Taşçı",
+      "url": "https://muhammertasci11.github.io/",
+      "sameAs": ["https://github.com/muhammertasci11"]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#070714; --panel:#0e0e22; --panel-2:#14142e; --panel-3:#1a1a38;
+  --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.17);
+  --text:#e9edf7; --muted:#a3acc2; --dim:#7c86a0;
+  --cyan:#22d3ee; --cyan-2:#67e8f9; --violet:#8b5cf6; --violet-2:#c4b5fd;
+  --pink:#f472b6; --amber:#fbbf24; --green:#34d399;
+  --mono:'JetBrains Mono','Cascadia Code','Cascadia Mono',ui-monospace,Consolas,monospace;
+  --sans:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  --r:16px; --wrap:1120px;
+  --grad:linear-gradient(95deg,#67e8f9 0%,#7dd3fc 30%,#a78bfa 68%,#e879f9 100%);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--cyan-2);text-decoration:none}
+a:hover{color:#fff}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cyan-2);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:8px;top:-60px;z-index:100;background:#e0f7ff;color:#04121c;padding:10px 16px;border-radius:10px;font-weight:700}
+.skip:focus{top:8px}
+.wrap{width:min(var(--wrap),calc(100% - 40px));margin-inline:auto}
+.mono{font-family:var(--mono)}
+
+/* backdrop */
+.aura{position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(60% 46% at 12% -4%,rgba(34,211,238,.17),transparent 62%),
+    radial-gradient(52% 44% at 96% 8%,rgba(139,92,246,.22),transparent 64%),
+    radial-gradient(46% 40% at 50% 108%,rgba(244,114,182,.10),transparent 62%);}
+.aura::after{content:"";position:absolute;inset:0;opacity:.55;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(80% 60% at 50% 0%,#000 20%,transparent 80%);
+  mask-image:radial-gradient(80% 60% at 50% 0%,#000 20%,transparent 80%);}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:50;background:rgba(7,7,20,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:18px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.02rem/1 var(--mono);letter-spacing:-.02em;color:#fff}
+.brand svg{width:30px;height:35px;flex:none;filter:drop-shadow(0 0 8px rgba(34,211,238,.55))}
+.brand b{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav{display:flex;align-items:center;gap:26px;margin-left:auto}
+.nav a{color:var(--muted);font-size:.93rem;font-weight:600}
+.nav a:hover{color:#fff}
+.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:10px;overflow:hidden;background:rgba(255,255,255,.03)}
+.seg button{border:0;background:transparent;padding:6px 11px;font:700 .78rem/1 var(--mono);color:var(--muted);cursor:pointer;letter-spacing:.04em}
+.seg button[aria-pressed="true"]{background:var(--cyan-2);color:#04121c}
+.gh{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-2);border-radius:10px;padding:7px 13px;color:var(--text);font-weight:700;font-size:.86rem;background:rgba(255,255,255,.03)}
+.gh:hover{border-color:var(--cyan);color:#fff}
+.gh svg{width:17px;height:17px;fill:currentColor}
+.mbtn{display:none;margin-left:auto;background:transparent;border:1px solid var(--line-2);border-radius:10px;padding:8px 11px;color:var(--text);cursor:pointer}
+.mnav{display:none}
+
+/* hero */
+.hero{padding:64px 0 36px;position:relative}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:52px;align-items:center}
+.hero .grid>*{min-width:0}
+.kick{display:inline-flex;align-items:center;gap:9px;font:700 .76rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan-2);border:1px solid rgba(34,211,238,.35);background:rgba(34,211,238,.08);padding:8px 13px;border-radius:999px}
+.kick i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);display:block;animation:pulse 2.4s ease-in-out infinite}
+h1{font:800 clamp(2.2rem,5vw,3.5rem)/1.04 var(--mono);letter-spacing:-.035em;margin:22px 0 18px}
+@media (min-width:640px){h1 .grad{white-space:nowrap}}
+h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 24px rgba(34,211,238,.22))}
+.lead{font-size:1.13rem;color:var(--muted);max-width:56ch;margin:0 0 28px}
+.lead b{color:var(--text);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 21px;border-radius:12px;font:700 .95rem/1 var(--mono);border:1px solid transparent;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.btn:hover{transform:translateY(-1px);color:#04121c}
+.btn-p{background:linear-gradient(100deg,#7ee8fa 0%,#a5b4fc 55%,#d8b4fe 100%);color:#070714;box-shadow:0 10px 34px rgba(103,232,249,.22)}
+.btn-p:hover{box-shadow:0 14px 40px rgba(103,232,249,.34);color:#070714}
+.btn-g{background:rgba(255,255,255,.035);border-color:var(--line-2);color:var(--text)}
+.btn-g:hover{border-color:var(--cyan);color:#fff}
+.note{font-size:.84rem;color:var(--dim);margin:0}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:44px}
+.stats div{background:rgba(14,14,34,.86);padding:18px 20px}
+.stats b{display:block;font:800 1.7rem/1.1 var(--mono);letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stats span{display:block;margin-top:5px;font-size:.82rem;color:var(--muted);letter-spacing:.02em}
+
+/* hero shot */
+.shot{position:relative;border-radius:18px;padding:1px;background:linear-gradient(140deg,rgba(103,232,249,.55),rgba(255,255,255,.08) 35%,rgba(139,92,246,.55));box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 70px rgba(34,211,238,.10)}
+.shot .in{border-radius:17px;overflow:hidden;background:#0b0b1c;position:relative}
+.shot img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top center}
+.shot figcaption{position:absolute;left:14px;bottom:14px;right:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;pointer-events:none}
+.pill{font:700 .74rem/1 var(--mono);color:#dff9ff;background:rgba(7,7,20,.82);border:1px solid rgba(103,232,249,.35);padding:8px 11px;border-radius:999px;backdrop-filter:blur(6px)}
+.pill.v{border-color:rgba(196,181,253,.45);color:#ece5ff}
+
+/* sections */
+section{padding:74px 0}
+.sec-h{max-width:720px;margin-bottom:36px}
+.eyebrow{font:700 .76rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--cyan-2);margin:0 0 12px}
+h2{font:800 clamp(1.7rem,3.4vw,2.55rem)/1.12 var(--mono);letter-spacing:-.03em;margin:0 0 12px}
+.sec-h p{color:var(--muted);margin:0;font-size:1.04rem}
+
+/* demo window */
+.window{border-radius:18px;border:1px solid var(--line);background:#0c0c1e;overflow:hidden;box-shadow:0 34px 90px rgba(0,0,0,.55)}
+.window .bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#12122a;border-bottom:1px solid var(--line)}
+.window .bar i{width:11px;height:11px;border-radius:50%;display:block;background:#3a3f58}
+.window .bar i:nth-child(1){background:#f87171}.window .bar i:nth-child(2){background:#fbbf24}.window .bar i:nth-child(3){background:#34d399}
+.window .bar span{margin-left:8px;font:600 .8rem/1 var(--mono);color:var(--muted)}
+.window .bar em{margin-left:auto;font:700 .72rem/1 var(--mono);color:var(--cyan-2);border:1px solid rgba(34,211,238,.3);padding:4px 8px;border-radius:7px;font-style:normal}
+.window img{width:100%;height:auto;background:#070714}
+.demo-cap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;margin-top:16px;color:var(--dim);font-size:.86rem}
+.demo-cap b{color:var(--muted);font-weight:600}
+
+/* features */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:linear-gradient(170deg,rgba(20,20,46,.9),rgba(12,12,30,.9));border:1px solid var(--line);border-radius:var(--r);padding:24px 22px;transition:border-color .2s ease,transform .2s ease}
+.card:hover{border-color:var(--line-2);transform:translateY(-2px)}
+.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.2rem;background:rgba(34,211,238,.10);border:1px solid rgba(34,211,238,.28);margin-bottom:16px}
+.card:nth-child(3n+2) .ico{background:rgba(139,92,246,.14);border-color:rgba(139,92,246,.36)}
+.card:nth-child(3n) .ico{background:rgba(244,114,182,.10);border-color:rgba(244,114,182,.32)}
+.card h3{font:700 1.04rem/1.3 var(--mono);margin:0 0 8px;letter-spacing:-.01em}
+.card p{margin:0;color:var(--muted);font-size:.93rem}
+
+/* chapters */
+.chaps{display:grid;gap:10px;counter-reset:ch}
+.chap{display:grid;grid-template-columns:56px 1.15fr 1fr auto;gap:18px;align-items:center;background:rgba(14,14,34,.78);border:1px solid var(--line);border-radius:14px;padding:16px 20px;transition:border-color .2s ease,background .2s ease}
+.chap:hover{border-color:rgba(103,232,249,.4);background:rgba(20,20,48,.9)}
+.chap .n{font:800 1.02rem/1 var(--mono);width:44px;height:44px;border-radius:11px;display:grid;place-items:center;color:#04121c;background:linear-gradient(135deg,var(--c1,#67e8f9),var(--c2,#a78bfa))}
+.chap h3{font:700 1rem/1.3 var(--mono);margin:0 0 3px}
+.chap .sub{color:var(--dim);font-size:.86rem;margin:0}
+.chap .boss{font-size:.86rem;color:var(--muted);display:flex;align-items:center;gap:8px}
+.chap .boss b{color:var(--pink);font-family:var(--mono);font-size:.8rem;font-weight:700}
+.chap .tag{font:700 .7rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--cyan-2);border:1px solid rgba(34,211,238,.3);padding:6px 9px;border-radius:999px;white-space:nowrap}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.gal button{position:relative;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0b0b1c;cursor:zoom-in;text-align:left;display:flex;flex-direction:column;transition:border-color .2s ease,transform .2s ease}
+.gal button:hover{border-color:rgba(103,232,249,.55);transform:translateY(-2px)}
+.gal img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;display:block;background:#070714}
+.gal span{display:block;padding:12px 15px;background:#0d0d21;border-top:1px solid var(--line);font:600 .86rem/1.35 var(--mono);color:#e9edf7}
+dialog.lb{width:min(1180px,calc(100vw - 28px));max-height:calc(100vh - 28px);border:1px solid var(--line-2);border-radius:16px;background:#0a0a1b;color:var(--text);padding:0;overflow:hidden}
+dialog.lb::backdrop{background:rgba(3,3,10,.86);backdrop-filter:blur(6px)}
+dialog.lb .big{position:relative;background:#05050f}
+dialog.lb img{width:100%;max-height:calc(100vh - 150px);object-fit:contain}
+dialog.lb .foot{display:flex;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--line)}
+dialog.lb .foot figcaption{flex:1;font-size:.92rem;color:var(--muted)}
+dialog.lb .foot .count{font:700 .78rem/1 var(--mono);color:var(--dim)}
+dialog.lb .fb{position:absolute;top:12px;background:rgba(7,7,20,.85);border:1px solid var(--line-2);color:#fff;width:40px;height:40px;border-radius:50%;cursor:pointer;font:700 1.1rem/1 var(--mono);display:grid;place-items:center}
+dialog.lb .fb:hover{border-color:var(--cyan-2);color:var(--cyan-2)}
+dialog.lb .x{right:12px}
+.navb{background:rgba(255,255,255,.05);border:1px solid var(--line-2);color:var(--text);width:36px;height:36px;border-radius:10px;cursor:pointer;font:700 1rem/1 var(--mono)}
+.navb:hover{border-color:var(--cyan-2);color:var(--cyan-2)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.step{position:relative;background:rgba(14,14,34,.78);border:1px solid var(--line);border-radius:var(--r);padding:24px 22px 22px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-15px;left:20px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:800 .9rem/1 var(--mono);color:#04121c;background:linear-gradient(135deg,#67e8f9,#a78bfa)}
+.step h3{font:700 1rem/1.3 var(--mono);margin:10px 0 8px}
+.step p{margin:0;color:var(--muted);font-size:.93rem}
+.step code,.inline-code{font-family:var(--mono);font-size:.86em;background:rgba(255,255,255,.07);border:1px solid var(--line);padding:1px 6px;border-radius:6px;color:#d8f6ff}
+
+/* table + split */
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px;align-items:start}
+.split>*{min-width:0}
+.cards>*,.steps>*,.chaps>*{min-width:0}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:rgba(14,14,34,.78)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.9rem}
+th,td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 .74rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);background:rgba(255,255,255,.025)}
+tr:last-child td{border-bottom:0}
+td.mono{font-family:var(--mono);font-size:.83rem;color:#d3f4ff;white-space:nowrap}
+.callout{background:linear-gradient(170deg,rgba(139,92,246,.14),rgba(14,14,34,.9));border:1px solid rgba(139,92,246,.36);border-radius:var(--r);padding:22px}
+.callout h3{font:700 1rem/1.3 var(--mono);margin:0 0 8px;color:#e9e2ff}
+.callout p{margin:0 0 10px;color:var(--muted);font-size:.92rem}
+.callout p:last-child{margin-bottom:0}
+.callout .warn{border-left:3px solid var(--amber);padding-left:12px;color:#f3dfae}
+
+/* quick start */
+pre.code{margin:0;background:#08081a;border:1px solid var(--line);border-radius:14px;padding:18px 20px;overflow-x:auto;font:500 .88rem/1.75 var(--mono);color:#dbeafe}
+pre.code .c{color:#6b7590} pre.code .g{color:#67e8f9} pre.code .v{color:#c4b5fd}
+.cmdrow{display:flex;align-items:center;gap:10px;margin-bottom:8px;font:600 .76rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.cmdrow button{background:rgba(255,255,255,.04);border:1px solid var(--line-2);color:var(--muted);border-radius:8px;padding:5px 9px;font:600 .72rem/1 var(--mono);cursor:pointer}
+.cmdrow button:hover{border-color:var(--cyan-2);color:var(--cyan-2)}
+
+/* faq */
+.faq{display:grid;gap:10px;max-width:860px}
+details.f{background:rgba(14,14,34,.78);border:1px solid var(--line);border-radius:13px;padding:0 20px;transition:border-color .2s ease}
+details.f[open]{border-color:rgba(103,232,249,.36)}
+details.f summary{list-style:none;cursor:pointer;padding:17px 28px 17px 0;font:700 .98rem/1.4 var(--mono);position:relative}
+details.f summary::-webkit-details-marker{display:none}
+details.f summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font:700 1.3rem/1 var(--mono);color:var(--cyan-2)}
+details.f[open] summary::after{content:"–"}
+details.f .a{padding:0 0 18px;color:var(--muted);font-size:.95rem}
+details.f .a p{margin:0 0 8px}
+details.f .a p:last-child{margin-bottom:0}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:44px 0 34px;margin-top:30px;background:rgba(5,5,14,.6)}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+.fgrid p{color:var(--dim);font-size:.9rem;margin:12px 0 0;max-width:44ch}
+.fgrid h4{font:700 .76rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 14px}
+.fgrid ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.fgrid li a{color:var(--muted);font-size:.92rem}
+.fgrid li a:hover{color:#fff}
+.fbot{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;margin-top:34px;padding-top:20px;border-top:1px solid var(--line);color:var(--dim);font-size:.84rem}
+
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.brand svg{animation:bob 3.6s ease-in-out infinite}
+
+@media (max-width:980px){
+  .hero .grid{grid-template-columns:minmax(0,1fr);gap:36px}
+  .cards,.gal,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .split{grid-template-columns:minmax(0,1fr)}
+  .chap{grid-template-columns:52px 1fr auto;gap:14px}
+  .chap .boss{grid-column:2/4;justify-self:start}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .fgrid>div:first-child{grid-column:1/-1}
+}
+@media (max-width:760px){
+  .nav,.gh{display:none}
+  .mbtn{display:block}
+  .mnav{display:none;border-top:1px solid var(--line);background:rgba(7,7,20,.97);padding:10px 20px 16px}
+  .mnav.open{display:grid;gap:4px}
+  .mnav a{padding:11px 4px;color:var(--text);font-weight:600;border-bottom:1px solid var(--line)}
+  .mnav a:last-child{border-bottom:0}
+  .top .in{flex-wrap:wrap;height:auto;min-height:60px;padding:10px 0}
+  .top .in .seg{margin-left:auto}
+  .top .in .mbtn{order:5}
+  .mnav .seg{justify-self:start;margin-top:8px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .cards,.gal,.steps{grid-template-columns:minmax(0,1fr)}
+  section{padding:56px 0}
+  .hero{padding:40px 0 24px}
+  .btn{flex:1 1 auto;justify-content:center}
+  dialog.lb .fb{width:36px;height:36px}
+  .fgrid{grid-template-columns:1fr}
+}
+@media (max-width:420px){
+  .chap{grid-template-columns:44px 1fr;gap:12px}
+  .chap .tag{grid-column:2;justify-self:start}
+  .chap .boss{grid-column:1/3}
+  .chap .n{width:38px;height:38px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
+<div class="aura" aria-hidden="true"></div>
+
+<header class="top" id="top">
+  <div class="wrap in">
+    <a class="brand" href="#top" aria-label="CodeCrafter home">
+      <svg viewBox="0 0 120 140" fill="none" aria-hidden="true"><defs><linearGradient id="bg1" x1="35" y1="30" x2="85" y2="85" gradientUnits="userSpaceOnUse"><stop stop-color="#12122a"/><stop offset="1" stop-color="#1a1a3a"/></linearGradient></defs><rect x="35" y="30" width="50" height="55" rx="8" fill="url(#bg1)" stroke="#00d4ff" stroke-width="1.8"/><rect x="42" y="38" width="16" height="8" rx="2" fill="#00d4ff"/><rect x="62" y="38" width="16" height="8" rx="2" fill="#00d4ff"/><rect x="51" y="52" width="18" height="4" rx="2" fill="#7c3aed"/><circle cx="42" cy="62" r="3" fill="#22d3ee" opacity=".75"/><circle cx="78" cy="62" r="3" fill="#22d3ee" opacity=".75"/><rect x="46" y="70" width="28" height="2" rx="1" fill="#ec4899" opacity=".6"/><rect x="48" y="74" width="24" height="2" rx="1" fill="#ec4899" opacity=".4"/><line x1="60" y1="15" x2="60" y2="30" stroke="#00d4ff" stroke-width="2.2"/><circle cx="60" cy="11" r="4.6" fill="#00d4ff"/><rect x="29" y="24" width="8" height="2" rx="1" fill="#00d4ff" opacity=".5"/><rect x="83" y="24" width="8" height="2" rx="1" fill="#00d4ff" opacity=".5"/></svg>
+      <b>CodeCrafter</b>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#demo" data-t="nav1">Demo</a>
+      <a href="#features" data-t="nav2">Features</a>
+      <a href="#chapters" data-t="nav3">Chapters</a>
+      <a href="#screens" data-t="nav4">Screens</a>
+      <a href="#how" data-t="nav5">How it works</a>
+      <a href="#faq" data-t="nav6">FAQ</a>
+    </nav>
+    <div class="seg" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="tr" aria-pressed="false">TR</button>
+    </div>
+    <a class="gh" href="https://github.com/muhammertasci11/codecrafter" rel="noopener">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      <span data-t="gh">Source</span>
+    </a>
+    <button class="mbtn" type="button" id="menuBtn" aria-expanded="false" aria-controls="mnav" data-t-aria="menu" aria-label="Menu">☰</button>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Mobile">
+    <a href="#demo" data-t="nav1">Demo</a>
+    <a href="#features" data-t="nav2">Features</a>
+    <a href="#chapters" data-t="nav3">Chapters</a>
+    <a href="#screens" data-t="nav4">Screens</a>
+    <a href="#how" data-t="nav5">How it works</a>
+    <a href="#faq" data-t="nav6">FAQ</a>
+    <a href="https://github.com/muhammertasci11/codecrafter" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <span class="kick"><i aria-hidden="true"></i><span data-t="kicker">Programming RPG · MIT licensed</span></span>
+        <h1 id="h1" data-t="h1">Learn to code.<br><span class="grad">Defeat the bugs.</span></h1>
+        <p class="lead" data-t="lead">CodeCrafter is a programming course that plays like a role-playing game. Six chapters, <b>18 challenges</b> and <b>six three-stage bosses</b> — solved in a Monaco editor that runs your code against real tests and only opens the next chapter when the boss falls.</p>
+        <div class="cta">
+          <a class="btn btn-p" href="https://codecrafter-chi.vercel.app/game" rel="noopener"><span data-t="cta1">Play the deployed build</span> <span aria-hidden="true">→</span></a>
+          <a class="btn btn-g" href="https://github.com/muhammertasci11/codecrafter" rel="noopener"><span data-t="cta2">Read the source</span></a>
+        </div>
+        <p class="note" data-t="note">The live demo is an earlier deployment; this repository holds the Monaco rewrite.</p>
+      </div>
+      <figure class="shot" style="margin:0">
+        <div class="in">
+          <img src="shots/editor.jpg" width="1440" height="900" alt="CodeCrafter challenge screen: a JavaScript challenge statement beside a Monaco editor with a run button." data-t-alt="heroAlt" fetchpriority="high" />
+        </div>
+        <figcaption><span class="pill" data-t="heroP1">Real screen</span><span class="pill v" data-t="heroP2">Monaco editor</span></figcaption>
+      </figure>
+    </div>
+    <div class="stats" role="list">
+      <div role="listitem"><b>6</b><span data-t="st1">chapters, each locked until the previous boss falls</span></div>
+      <div role="listitem"><b>18</b><span data-t="st2">challenges: code, quiz and drag-and-drop</span></div>
+      <div role="listitem"><b>6</b><span data-t="st3">bosses with three stages and one health bar</span></div>
+      <div role="listitem"><b>24</b><span data-t="st4">selectable languages, from Python to Haskell</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="demo" aria-labelledby="demo-h">
+  <div class="wrap">
+    <div class="sec-h">
+      <p class="eyebrow" data-t="demoEyebrow">In motion</p>
+      <h2 id="demo-h" data-t="demoH">First run to passed test, start to finish</h2>
+      <p data-t="demoP">A fresh profile picks a language, reads the intro scene, answers a quiz, writes one line of JavaScript in Monaco and watches the tests go green.</p>
+    </div>
+    <div class="window">
+      <div class="bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>codecrafter — <span data-t="winLabel">demo, no audio</span></span><em>1280×720</em></div>
+      <img src="shots/codecrafter-demo.gif" width="1280" height="720" loading="lazy" decoding="async" alt="Animated demo: the CodeCrafter landing page, language picker, intro story, a quiz challenge, a code challenge typed into Monaco and the success banner." data-t-alt="gifAlt" />
+    </div>
+    <div class="demo-cap">
+      <span><b data-t="capB1">22 seconds</b> · <span data-t="capB1b">fresh profile, real clicks and keystrokes</span></span>
+      <span><b data-t="capB2">Recorded from the local build</b> · <span data-t="capB2b">Playwright, 1280×720</span></span>
+    </div>
+  </div>
+</section>
+
+<section id="features" aria-labelledby="feat-h">
+  <div class="wrap">
+    <div class="sec-h">
+      <p class="eyebrow" data-t="featEyebrow">Why it sticks</p>
+      <h2 id="feat-h" data-t="featH">A course that keeps score</h2>
+      <p data-t="featP">Every screen is a game screen, and every game screen is attached to code you actually write and run.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="ico" aria-hidden="true">⌨</div>
+        <h3 data-t="f1h">A real editor</h3>
+        <p data-t="f1p">Monaco — the editor inside VS Code — with line numbers and syntax highlighting for the language you picked. Not a textarea.</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true">▶</div>
+        <h3 data-t="f2h">Tests that actually run</h3>
+        <p data-t="f2p">Every challenge ships a starter file, a test script and a hint. Your code is executed against those tests and the first failing assertion is shown.</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true">☠</div>
+        <h3 data-t="f3h">Six three-stage bosses</h3>
+        <p data-t="f3p">Each chapter ends with a boss that asks three problems in a row. A failed run drains its health bar by one; three clears open the next chapter.</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true">★</div>
+        <h3 data-t="f4h">Levels, streaks and badges</h3>
+        <p data-t="f4p">Passed challenges pay XP and coins, every boss adds a skill point to your profile, and eight badges mark milestones. Streaks and five regenerating energy keep the pace.</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true">🛒</div>
+        <h3 data-t="f5h">Coin shop and cosmetics</h3>
+        <p data-t="f5p">Passed challenges pay coins and XP (+50 XP and +2 coins each). Spend them on energy refills, cosmetic looks and profile items.</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true">🌐</div>
+        <h3 data-t="f6h">24 languages</h3>
+        <p data-t="f6p">JavaScript, Python and Java run on the server. 21 more languages — from C and Go to Haskell and Julia — ship concept-level challenge content.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="chapters" aria-labelledby="chap-h">
+  <div class="wrap">
+    <div class="sec-h">
+      <p class="eyebrow" data-t="chapEyebrow">The path</p>
+      <h2 id="chap-h" data-t="chapH">Six chapters, six bosses</h2>
+      <p data-t="chapP">Three challenges warm you up; the boss at the end of the chapter makes sure the idea stuck before the next chapter unlocks.</p>
+    </div>
+    <div class="chaps">
+      <article class="chap" style="--c1:#67e8f9;--c2:#38bdf8">
+        <span class="n" aria-hidden="true">01</span>
+        <div><h3 data-t="c1n">Basics</h3><p class="sub" data-t="c1d">Variables, strings and if/else decisions</p></div>
+        <div class="boss"><b data-t="b1boss">BOSS</b><span data-t="b1n">Syntax Devil</span></div>
+        <span class="tag" data-t="ctag">3 challenges + boss</span>
+      </article>
+      <article class="chap" style="--c1:#a5b4fc;--c2:#818cf8">
+        <span class="n" aria-hidden="true">02</span>
+        <div><h3 data-t="c2n">Loops</h3><p class="sub" data-t="c2d">for, while and working through arrays</p></div>
+        <div class="boss"><b data-t="b2boss">BOSS</b><span data-t="b2n">Infinite Loop Monster</span></div>
+        <span class="tag" data-t="ctag">3 challenges + boss</span>
+      </article>
+      <article class="chap" style="--c1:#c4b5fd;--c2:#a78bfa">
+        <span class="n" aria-hidden="true">03</span>
+        <div><h3 data-t="c3n">Functions</h3><p class="sub" data-t="c3d">Defining functions and going further</p></div>
+        <div class="boss"><b data-t="b3boss">BOSS</b><span data-t="b3n">Code King</span></div>
+        <span class="tag" data-t="ctag">3 challenges + boss</span>
+      </article>
+      <article class="chap" style="--c1:#f0abfc;--c2:#e879f9">
+        <span class="n" aria-hidden="true">04</span>
+        <div><h3 data-t="c4n">Arrays</h3><p class="sub" data-t="c4d">Array methods, map, filter and reduce</p></div>
+        <div class="boss"><b data-t="b4boss">BOSS</b><span data-t="b4n">Array Master</span></div>
+        <span class="tag" data-t="ctag">3 challenges + boss</span>
+      </article>
+      <article class="chap" style="--c1:#fda4af;--c2:#fb7185">
+        <span class="n" aria-hidden="true">05</span>
+        <div><h3 data-t="c5n">Objects</h3><p class="sub" data-t="c5d">Objects, methods and JSON</p></div>
+        <div class="boss"><b data-t="b5boss">BOSS</b><span data-t="b5n">JSON Monster</span></div>
+        <span class="tag" data-t="ctag">3 challenges + boss</span>
+      </article>
+      <article class="chap" style="--c1:#fcd34d;--c2:#fbbf24">
+        <span class="n" aria-hidden="true">06</span>
+        <div><h3 data-t="c6n">ES6+ Modern JS</h3><p class="sub" data-t="c6d">Arrow functions, destructuring, classes and inheritance</p></div>
+        <div class="boss"><b data-t="b6boss">BOSS</b><span data-t="b6n">ES6 Titan</span></div>
+        <span class="tag" data-t="ctag">3 challenges + boss</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="screens" aria-labelledby="scr-h">
+  <div class="wrap">
+    <div class="sec-h">
+      <p class="eyebrow" data-t="scrEyebrow">Screens</p>
+      <h2 id="scr-h" data-t="scrH">Every screen is the game</h2>
+      <p data-t="scrP">Captured from the running app. Click any frame to enlarge it.</p>
+    </div>
+    <div class="gal" id="gal">
+      <button type="button" data-i="0"><img src="shots/map.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="Chapter map with six chapters in a vertical path, locked chapters greyed out." data-t-alt="g1" /><span data-t="g1">Chapter map: six chapters on one path</span></button>
+      <button type="button" data-i="1"><img src="shots/boss.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="Boss fight screen: the Syntax Devil, a health bar and stage one of three." data-t-alt="g2" /><span data-t="g2">Boss fight: three stages, one health bar</span></button>
+      <button type="button" data-i="2"><img src="shots/codex.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="Codex screen showing a tree of six programming concepts." data-t-alt="g3" /><span data-t="g3">Codex: the concept tree</span></button>
+      <button type="button" data-i="3"><img src="shots/challenge.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="A solved challenge with a green success banner reading plus 50 XP and plus 2 coins." data-t-alt="g4" /><span data-t="g4">Challenge passed: +50 XP, +2 coins</span></button>
+      <button type="button" data-i="4"><img src="shots/language-select.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="Language picker on the welcome screen showing 24 programming languages." data-t-alt="g5" /><span data-t="g5">Pick one of 24 languages</span></button>
+      <button type="button" data-i="5"><img src="shots/shop.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="In-game shop with coin packs, an energy refill and a remove-ads option." data-t-alt="g6" /><span data-t="g6">Coin shop: energy, packs, remove ads</span></button>
+      <button type="button" data-i="6"><img src="shots/cosmetics.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="Cosmetics screen with selectable looks for the player profile." data-t-alt="g7" /><span data-t="g7">Cosmetics for your profile</span></button>
+      <button type="button" data-i="7"><img src="shots/profile.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="Profile screen with XP, coins, streak, skill points and badges." data-t-alt="g8" /><span data-t="g8">Profile: XP, coins, streak, badges</span></button>
+    </div>
+  </div>
+</section>
+
+<section id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="sec-h">
+      <p class="eyebrow" data-t="howEyebrow">How it works</p>
+      <h2 id="how-h" data-t="howH">Pick, solve, defeat — then the next chapter opens</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3 data-t="s1h">Pick a language</h3>
+        <p data-t="s1p">The welcome screen offers 24 languages. Your pick decides the starter code, hint and test script for every challenge after it.</p>
+      </div>
+      <div class="step">
+        <h3 data-t="s2h">Solve the challenge</h3>
+        <p data-t="s2p">Each chapter holds three challenges — write code, answer a quiz or drag statements into order. A wrong answer costs one energy out of five, which refills over time or with coins.</p>
+      </div>
+      <div class="step">
+        <h3 data-t="s3h">Defeat the boss</h3>
+        <p data-t="s3p">Three problems in a row behind one health bar. Clear the chapter to unlock the next one, earn a skill point and open the next story scene.</p>
+      </div>
+    </div>
+
+    <div class="split" style="margin-top:34px">
+      <div>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th data-t="th1">Run route</th><th data-t="th2">Language</th><th data-t="th3">How the submission is executed</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">POST /api/run</td><td>JavaScript</td><td data-t="td1">Node vm context, 2 s timeout</td></tr>
+              <tr><td class="mono">POST /api/run/python</td><td>Python</td><td data-t="td2">Written to a temp file, run as a child process, 5 s timeout</td></tr>
+              <tr><td class="mono">POST /api/run/java</td><td>Java</td><td data-t="td3">Compiled with javac, then run in a temp directory, 10 s compile timeout</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="margin-top:12px" data-t="tblNote">Request body: <code class="inline-code">{ "code", "tests" }</code> · response: <code class="inline-code">{ passed, error }</code>. The route appends the tests to your code and looks for the <code class="inline-code">ALL_TESTS_PASSED</code> marker.</p>
+      </div>
+      <aside class="callout">
+        <h3 data-t="coH">Built for a trusted audience — for now</h3>
+        <p data-t="coP">The three run routes execute submitted code on the server process. A Node vm context is not a security boundary, and a child process is not one either.</p>
+        <p class="warn" data-t="coW">Before opening this deployment to the public, put a container or a third-party execution service behind those routes.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="start" aria-labelledby="start-h">
+  <div class="wrap">
+    <div class="sec-h">
+      <p class="eyebrow" data-t="qsEyebrow">Run it yourself</p>
+      <h2 id="start-h" data-t="qsH">Five commands and a local server</h2>
+      <p data-t="qsP">Node.js 20 or newer. No database or payment keys are required to play; without Turso the app falls back to a local SQLite file in <code class="inline-code">data/</code>.</p>
+    </div>
+    <div class="split">
+      <div>
+        <div class="cmdrow"><span data-t="cmd1">Shell</span><button type="button" id="copyBtn" data-t="copy">Copy</button></div>
+<pre class="code" id="cmds"><span class="c"># clone and install</span>
+git clone https://github.com/muhammertasci11/codecrafter.git
+cd codecrafter
+npm install
+<span class="c"># optional: Turso, Gumroad and AdSense keys</span>
+cp .env.example .env.local
+<span class="c"># dev server on http://localhost:3000</span>
+npm run dev</pre>
+        <p class="note" style="margin-top:12px" data-t="qsNote">Production build: <code class="inline-code">npm run build</code> then <code class="inline-code">npm run start</code>. An Android shell lives in <code class="inline-code">android/</code> (Capacitor), though its APK workflow is currently disabled.</p>
+      </div>
+      <div class="callout">
+        <h3 data-t="stackH">Stack</h3>
+        <p data-t="stackP">Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Monaco Editor · Turso / libSQL in production, SQLite locally · bcrypt sign-in · optional Firebase Google sign-in · Gumroad checkout · AdSense ad slots · Capacitor for Android.</p>
+        <p data-t="stackP2">Game content: 6 chapters, 18 challenges and 6 bosses, with one challenge file per language in <code class="inline-code">src/lib/challenges/</code>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="sec-h">
+      <p class="eyebrow" data-t="faqEyebrow">FAQ</p>
+      <h2 id="faq-h" data-t="faqH">Questions worth asking</h2>
+    </div>
+    <div class="faq">
+      <details class="f">
+        <summary data-t="q1">Is the live demo the same as this source?</summary>
+        <div class="a"><p data-t="a1">No. The demo at codecrafter-chi.vercel.app is an earlier deployment. This repository holds the Monaco rewrite — run it locally to see the current editor.</p></div>
+      </details>
+      <details class="f">
+        <summary data-t="q2">What is free, and what is monetised?</summary>
+        <div class="a"><p data-t="a2">The code is MIT licensed and everything runs locally without keys. The hosted build carries optional ads, coin packs, a $4.99 remove-ads purchase via Gumroad and a $9.99 landing button — all of which stay hidden when their environment variables are empty.</p></div>
+      </details>
+      <details class="f">
+        <summary data-t="q3">Can I play without an account?</summary>
+        <div class="a"><p data-t="a3">Yes. Progress is kept in the browser. Registering an account (username and password, hashed with bcrypt) syncs it to the server, and that sync is what feeds the coin leaderboard.</p></div>
+      </details>
+      <details class="f">
+        <summary data-t="q4">Which languages can actually be executed?</summary>
+        <div class="a"><p data-t="a4">JavaScript, Python and Java run through the three routes above. The other 21 languages have translated challenge content, hints and starter files, but no runner yet.</p></div>
+      </details>
+      <details class="f">
+        <summary data-t="q5">Is the interface translated?</summary>
+        <div class="a"><p data-t="a5">The welcome screen is translated into 17 UI languages. The rest of the game interface and all challenge text are Turkish, while challenge content exists in 23 languages plus the base JavaScript set.</p></div>
+      </details>
+      <details class="f">
+        <summary data-t="q6">Is there an Android app?</summary>
+        <div class="a"><p data-t="a6">A Capacitor shell lives in android/ and a GitHub Actions workflow is set up to build an APK. That workflow is disabled and no APK has been released.</p></div>
+      </details>
+      <details class="f">
+        <summary data-t="q7">How do I add a language or a challenge?</summary>
+        <div class="a"><p data-t="a7">Challenges live in src/lib/challenges/ (one file per language) and the chapter list in src/lib/gameData.ts. Read CONTRIBUTING.md first — small, focused pull requests are easiest to review.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="#top" aria-label="CodeCrafter — back to top">
+          <svg viewBox="0 0 120 140" fill="none" aria-hidden="true"><rect x="35" y="30" width="50" height="55" rx="8" fill="#14142c" stroke="#00d4ff" stroke-width="1.8"/><rect x="42" y="38" width="16" height="8" rx="2" fill="#00d4ff"/><rect x="62" y="38" width="16" height="8" rx="2" fill="#00d4ff"/><rect x="51" y="52" width="18" height="4" rx="2" fill="#7c3aed"/><circle cx="42" cy="62" r="3" fill="#22d3ee"/><circle cx="78" cy="62" r="3" fill="#22d3ee"/><line x1="60" y1="15" x2="60" y2="30" stroke="#00d4ff" stroke-width="2.2"/><circle cx="60" cy="11" r="4.6" fill="#00d4ff"/></svg>
+          <b>CodeCrafter</b>
+        </a>
+        <p data-t="footP">A programming learning RPG by Muhammer Taşçı. Six chapters, 18 challenges, six bosses and a real editor that runs your code.</p>
+      </div>
+      <div>
+        <h4 data-t="fh1">Project</h4>
+        <ul>
+          <li><a href="https://github.com/muhammertasci11/codecrafter" rel="noopener" data-t="fl1">Source on GitHub</a></li>
+          <li><a href="https://codecrafter-chi.vercel.app/game" rel="noopener" data-t="fl2">Deployed build (earlier)</a></li>
+          <li><a href="https://github.com/muhammertasci11/codecrafter#readme" rel="noopener" data-t="fl3">README</a></li>
+          <li><a href="https://github.com/muhammertasci11/codecrafter/blob/master/CONTRIBUTING.md" rel="noopener" data-t="fl4">Contributing</a></li>
+          <li><a href="https://github.com/muhammertasci11/codecrafter/blob/master/SECURITY.md" rel="noopener" data-t="fl5">Security</a></li>
+          <li><a href="https://github.com/muhammertasci11/codecrafter/blob/master/LICENSE" rel="noopener" data-t="fl6">MIT License</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-t="fh2">Author</h4>
+        <ul>
+          <li><a href="https://muhammertasci11.github.io/" rel="noopener" data-t="fl7">muhammertasci11.github.io</a></li>
+          <li><a href="https://github.com/muhammertasci11" rel="noopener">GitHub · @muhammertasci11</a></li>
+        </ul>
+        <h4 style="margin-top:22px" data-t="fh3">More projects</h4>
+        <ul>
+          <li><a href="https://github.com/muhammertasci11?tab=repositories" rel="noopener" data-t="fl8">All repositories →</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbot">
+      <span data-t="fb1">MIT License · © 2026 Muhammer Taşçı</span>
+      <span data-t="fb2">Game UI is Turkish · welcome screen in 17 UI languages · challenge content in 24 languages</span>
+    </div>
+  </div>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Screenshot viewer">
+  <div class="big">
+    <img id="lbImg" src="shots/map.jpg" alt="" />
+    <button class="fb x" type="button" id="lbClose" aria-label="Close">✕</button>
+  </div>
+  <div class="foot">
+    <figcaption id="lbCap">Chapter map</figcaption>
+    <span class="count" id="lbCount">1 / 8</span>
+    <button class="navb" type="button" id="lbPrev" aria-label="Previous screenshot">←</button>
+    <button class="navb" type="button" id="lbNext" aria-label="Next screenshot">→</button>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var TR = {
+    skip: "İçeriğe geç",
+    nav1: "Demo", nav2: "Özellikler", nav3: "Bölümler", nav4: "Ekranlar", nav5: "Nasıl çalışır", nav6: "SSS",
+    gh: "Kaynak", menu: "Menü",
+    kicker: "Programlama RPG'si · MIT lisanslı",
+    h1: "Kod yazmayı öğren.<br><span class=\"grad\">Bug'ları yen.</span>",
+    lead: "CodeCrafter, rol yapma oyunu gibi oynanan bir programlama kursu. Altı bölüm, <b>18 görev</b> ve <b>üç aşamalı altı boss</b> — hepsi Monaco editöründe çözülüyor, kodun gerçek testlerle çalıştırılıyor ve sonraki bölüm ancak boss yenilince açılıyor.",
+    cta1: "Yayındaki sürümü oyna",
+    cta2: "Kaynak kodunu oku",
+    note: "Canlı demo daha eski bir dağıtım; bu depo Monaco'ya geçirilmiş sürümü içeriyor.",
+    heroAlt: "CodeCrafter görev ekranı: solda JavaScript görev tanımı, sağda çalıştırma düğmeli Monaco editörü.",
+    heroP1: "Gerçek ekran", heroP2: "Monaco editörü",
+    st1: "bölüm; her biri önceki boss yenilene kadar kilitli",
+    st2: "görev: kod, quiz ve sürükle-bırak",
+    st3: "boss: üç aşama, tek can barı",
+    st4: "seçilebilir dil; Python'dan Haskell'e",
+    demoEyebrow: "Hareket hâlinde",
+    demoH: "İlk açılıştan geçen teste, baştan sona",
+    demoP: "Yeni bir profil dil seçiyor, giriş sahnesini okuyor, bir quiz yanıtlıyor, Monaco'da tek satır JavaScript yazıyor ve testlerin yeşile döndüğünü görüyor.",
+    winLabel: "demo, sessiz",
+    gifAlt: "Animasyonlu demo: CodeCrafter açılış sayfası, dil seçimi, giriş hikâyesi, bir quiz görevi, Monaco'ya yazılan kod görevi ve başarı bildirimi.",
+    capB1: "22 saniye", capB1b: "yeni profil, gerçek tıklamalar ve tuş vuruşları",
+    capB2: "Yerel derlemeden kaydedildi", capB2b: "Playwright, 1280×720",
+    featEyebrow: "Neden akılda kalıyor",
+    featH: "Skor tutan bir kurs",
+    featP: "Her ekran bir oyun ekranı ve her oyun ekranı gerçekten yazıp çalıştırdığın koda bağlı.",
+    f1h: "Gerçek bir editör",
+    f1p: "Monaco — VS Code'un editörü — satır numaraları ve seçtiğin dile göre sözdizimi renklendirmesiyle. Bir textarea değil.",
+    f2h: "Gerçekten çalışan testler",
+    f2p: "Her görev bir başlangıç dosyası, test betiği ve ipucuyla gelir. Kodun bu testlere karşı çalıştırılır ve ilk başarısız doğrulama gösterilir.",
+    f3h: "Üç aşamalı altı boss",
+    f3p: "Her bölüm, art arda üç soru soran bir bossla biter. Başarısız her çalıştırma can barından bir indirir; üç temiz çözüm sonraki bölümü açar.",
+    f4h: "Seviye, seri ve rozetler",
+    f4p: "Geçilen görevler XP ve para öder, her boss profile bir yetenek puanı ekler ve sekiz rozet dönüm noktalarını işaretler. Seri ve yenilenen beş enerji temponu korur.",
+    f5h: "Para dükkânı ve kozmetikler",
+    f5p: "Geçilen görevler XP ve para öder (her biri +50 XP, +2 para). Bunları enerji yenilemeye, görünüm ve profil eşyalarına harcarsın.",
+    f6h: "24 dil",
+    f6p: "JavaScript, Python ve Java sunucuda çalışır. 21 dil daha — C ve Go'dan Haskell ve Julia'ya — kavram düzeyinde görev içeriği sunar.",
+    chapEyebrow: "Yol haritası",
+    chapH: "Altı bölüm, altı boss",
+    chapP: "Üç görev seni ısındırır; bölüm sonundaki boss fikrin oturduğundan emin olur ve sonraki bölüm açılır.",
+    c1n: "Temeller", c1d: "Değişkenler, string işlemleri ve if/else kararları",
+    c2n: "Döngüler", c2d: "for, while ve dizilerde gezinmek",
+    c3n: "Fonksiyonlar", c3d: "Fonksiyon tanımlamak ve ileri düzey konular",
+    c4n: "Diziler", c4d: "Dizi metotları, map, filter ve reduce",
+    c5n: "Nesneler", c5d: "Nesneler, metotlar ve JSON",
+    c6n: "ES6+ Modern JS", c6d: "Arrow functions, destructuring, class ve inheritance",
+    b1boss: "BOSS", b2boss: "BOSS", b3boss: "BOSS", b4boss: "BOSS", b5boss: "BOSS", b6boss: "BOSS",
+    b1n: "Syntax Şeytanı", b2n: "Sonsuz Döngü Canavarı", b3n: "Kod Kralı", b4n: "Dizi Ustası", b5n: "JSON Canavarı", b6n: "ES6 Titanı",
+    ctag: "3 görev + boss",
+    scrEyebrow: "Ekranlar",
+    scrH: "Her ekran oyunun kendisi",
+    scrP: "Çalışan uygulamadan alındı. Büyütmek için herhangi bir kareye tıkla.",
+    g1: "Bölüm haritası: tek yolda altı bölüm",
+    g2: "Boss savaşı: üç aşama, tek can barı",
+    g3: "Codex: kavram ağacı",
+    g4: "Görev tamamlandı: +50 XP, +2 para",
+    g5: "24 dilden birini seç",
+    g6: "Dükkân: enerji, paketler, reklamsız",
+    g7: "Profilin için kozmetikler",
+    g8: "Profil: XP, para, seri, rozetler",
+    howEyebrow: "Kaputun altında",
+    howH: "Seç, çöz, yen — sonraki bölüm açılır",
+    s1h: "Bir dil seç",
+    s1p: "Karşılama ekranı 24 dil sunar. Seçimin, sonraki her görevin başlangıç kodunu, ipucunu ve test betiğini belirler.",
+    s2h: "Görevi çöz",
+    s2p: "Her bölümde üç görev var: kod yaz, quizi yanıtla veya ifadeleri sıraya diz. Yanlış yanıt beş enerjiden birini götürür; zamanla ya da parayla dolar.",
+    s3h: "Boss'u yen",
+    s3p: "Tek can barının arkasında art arda üç soru. Bölümü geçince sonraki bölüm, bir yetenek puanı ve bir sonraki hikâye sahnesi açılır.",
+    th1: "Çalıştırma rotası", th2: "Dil", th3: "Gönderimin çalıştırılma biçimi",
+    td1: "Node vm bağlamı, 2 sn zaman aşımı",
+    td2: "Geçici dosyaya yazılır, alt süreçte çalışır, 5 sn zaman aşımı",
+    td3: "javac ile derlenir, geçici dizinde çalışır, 10 sn derleme zaman aşımı",
+    tblNote: 'İstek gövdesi: <code class="inline-code">{ "code", "tests" }</code> · yanıt: <code class="inline-code">{ passed, error }</code>. Rota, testleri kodunun sonuna ekler ve <code class="inline-code">ALL_TESTS_PASSED</code> işaretini arar.',
+    coH: "Şimdilik güvenilir kitle için",
+    coP: "Üç çalıştırma rotası gönderilen kodu sunucu sürecinde çalıştırır. Node vm bağlamı bir güvenlik sınırı değildir; alt süreç de değildir.",
+    coW: "Bu dağıtımı herkese açmadan önce bu rotaların arkasına bir konteyner ya da üçüncü taraf bir çalıştırma servisi koyulmalı.",
+    qsEyebrow: "Kendin çalıştır",
+    qsH: "Beş komut ve yerel bir sunucu",
+    qsP: 'Node.js 20 veya üzeri. Oynamak için veritabanı ya da ödeme anahtarı gerekmez; Turso yoksa uygulama <code class="inline-code">data/</code> klasöründeki yerel SQLite dosyasına düşer.',
+    cmd1: "Kabuk", copy: "Kopyala",
+    qsNote: 'Üretim derlemesi: <code class="inline-code">npm run build</code> ardından <code class="inline-code">npm run start</code>. <code class="inline-code">android/</code> içinde bir Android kabuğu (Capacitor) var; ancak APK iş akışı şu an devre dışı.',
+    stackH: "Teknoloji yığını",
+    stackP: "Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Monaco Editor · Üretimde Turso / libSQL, yerelde SQLite · bcrypt girişi · isteğe bağlı Firebase Google girişi · Gumroad ödeme · AdSense reklam alanları · Android için Capacitor.",
+    stackP2: 'Oyun içeriği: 6 bölüm, 18 görev ve 6 boss; her dil için bir görev dosyası <code class="inline-code">src/lib/challenges/</code> altında.',
+    faqEyebrow: "SSS",
+    faqH: "Sorulmaya değer sorular",
+    q1: "Canlı demo bu kaynakla aynı mı?",
+    a1: "Hayır. codecrafter-chi.vercel.app adresindeki demo daha eski bir dağıtım. Bu depo Monaco'ya geçirilmiş sürümü içeriyor — güncel editörü görmek için yerelde çalıştır.",
+    q2: "Neler ücretsiz, neler ücretli?",
+    a2: "Kod MIT lisanslı ve her şey anahtarlar olmadan yerelde çalışır. Barındırılan sürümde isteğe bağlı reklamlar, para paketleri, Gumroad üzerinden 4,99 dolarlık reklamsız sürüm ve açılış sayfasında 9,99 dolarlık bir düğme var — ortam değişkenleri boşsa hepsi gizlenir.",
+    q3: "Hesap açmadan oynayabilir miyim?",
+    a3: "Evet. İlerleme tarayıcıda tutulur. Hesap açmak (kullanıcı adı ve bcrypt ile karmaşalanmış şifre) ilerlemeyi sunucuya eşitler; para sıralamasını besleyen de bu eşitlemedir.",
+    q4: "Hangi diller gerçekten çalıştırılabiliyor?",
+    a4: "JavaScript, Python ve Java yukarıdaki üç rota üzerinden çalışır. Diğer 21 dilin çevrilmiş görev içeriği, ipuçları ve başlangıç dosyaları var; ancak henüz çalıştırıcıları yok.",
+    q5: "Arayüz çevrildi mi?",
+    a5: "Karşılama ekranı 17 arayüz diline çevrildi. Oyun arayüzünün geri kalanı ve tüm görev metinleri Türkçe; görev içeriği ise temel JavaScript setine ek olarak 23 dilde mevcut.",
+    q6: "Android uygulaması var mı?",
+    a6: "android/ içinde bir Capacitor kabuğu var ve bir GitHub Actions iş akışı APK derlemek üzere kurulu. İş akışı devre dışı ve yayınlanmış bir APK yok.",
+    q7: "Yeni bir dil veya görev nasıl eklerim?",
+    a7: "Görevler src/lib/challenges/ altında (her dil için bir dosya), bölüm listesi src/lib/gameData.ts içinde. Önce CONTRIBUTING.md dosyasına bak — küçük ve odaklı pull request'ler en kolay incelenir.",
+    footP: "Muhammer Taşçı'dan bir programlama öğrenme RPG'si. Altı bölüm, 18 görev, altı boss ve kodunu çalıştıran gerçek bir editör.",
+    fh1: "Proje",
+    fl1: "GitHub'da kaynak", fl2: "Yayındaki sürüm (daha eski)", fl3: "README", fl4: "Katkı rehberi", fl5: "Güvenlik", fl6: "MIT Lisansı",
+    fh2: "Yazar", fl7: "muhammertasci11.github.io",
+    fh3: "Diğer projeler", fl8: "Tüm depolar →",
+    fb1: "MIT Lisansı · © 2026 Muhammer Taşçı",
+    fb2: "Oyun arayüzü Türkçe · karşılama ekranı 17 arayüz dilinde · görev içeriği 24 dilde",
+    lbClose: "Kapat", lbPrev: "Önceki ekran görüntüsü", lbNext: "Sonraki ekran görüntüsü",
+    copied: "Kopyalandı ✓",
+    "docTitle": "CodeCrafter — RPG gibi oynanan bir programlama kursu",
+    "docDesc": "CodeCrafter RPG gibi oynanan bir programlama kursu: altı bölüm, 18 görev ve üç aşamalı altı boss; Monaco editöründe yazılan kod gerçek testlerle çalıştırılır."
+  };
+  var root = document.documentElement;
+  var metaDesc = document.querySelector('meta[name="description"]');
+  var tNodes = Array.prototype.slice.call(document.querySelectorAll('[data-t]'));
+  var aNodes = Array.prototype.slice.call(document.querySelectorAll('[data-t-alt]'));
+  var rNodes = Array.prototype.slice.call(document.querySelectorAll('[data-t-aria]'));
+  var EN = {}, EN_ALT = {}, EN_ARIA = {};
+  tNodes.forEach(function (n) { EN[n.getAttribute('data-t')] = n.innerHTML; });
+  aNodes.forEach(function (n) { EN_ALT[n.getAttribute('data-t-alt')] = n.getAttribute('alt') || ''; });
+  rNodes.forEach(function (n) { EN_ARIA[n.getAttribute('data-t-aria')] = n.getAttribute('aria-label') || ''; });
+  var titleEN = document.title;
+  var descEN = metaDesc ? metaDesc.getAttribute('content') : '';
+  var langBtns = Array.prototype.slice.call(document.querySelectorAll('[data-lang]'));
+  var cur = 'en';
+
+  // lightbox
+  var gal = document.getElementById('gal');
+  var shots = gal ? Array.prototype.slice.call(gal.querySelectorAll('button')) : [];
+  var lb = document.getElementById('lb');
+  var lbImg = document.getElementById('lbImg');
+  var lbCap = document.getElementById('lbCap');
+  var lbCount = document.getElementById('lbCount');
+  var idx = 0;
+
+  function refreshLb() {
+    if (!shots.length) return;
+    var b = shots[idx], im = b.querySelector('img'), sp = b.querySelector('span');
+    lbImg.src = im.getAttribute('src');
+    lbImg.alt = im.getAttribute('alt') || '';
+    lbCap.textContent = sp ? sp.textContent : '';
+    lbCount.textContent = (idx + 1) + ' / ' + shots.length;
+  }
+  function openLb(i) {
+    idx = i; refreshLb();
+    if (lb && !lb.open) { lb.showModal(); document.body.style.overflow = 'hidden'; }
+  }
+  function stepLb(d) { idx = (idx + d + shots.length) % shots.length; refreshLb(); }
+
+  if (shots.length && lb) {
+    shots.forEach(function (b, i) { b.addEventListener('click', function () { openLb(i); }); });
+    document.getElementById('lbClose').addEventListener('click', function () { lb.close(); });
+    document.getElementById('lbPrev').addEventListener('click', function () { stepLb(-1); });
+    document.getElementById('lbNext').addEventListener('click', function () { stepLb(1); });
+    lb.addEventListener('close', function () { document.body.style.overflow = ''; });
+    lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+    lb.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stepLb(-1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); stepLb(1); }
+    });
+  }
+
+  function applyLabels(lang) {
+    var closeT = lang === 'tr' ? TR.lbClose : 'Close';
+    var prevT = lang === 'tr' ? TR.lbPrev : 'Previous screenshot';
+    var nextT = lang === 'tr' ? TR.lbNext : 'Next screenshot';
+    var elC = document.getElementById('lbClose'), elP = document.getElementById('lbPrev'), elN = document.getElementById('lbNext');
+    if (elC) elC.setAttribute('aria-label', closeT);
+    if (elP) elP.setAttribute('aria-label', prevT);
+    if (elN) elN.setAttribute('aria-label', nextT);
+    if (lb) lb.setAttribute('aria-label', lang === 'tr' ? 'Ekran görüntüsü görüntüleyici' : 'Screenshot viewer');
+  }
+
+  function apply(lang) {
+    cur = lang;
+    root.lang = lang;
+    var d = lang === 'tr' ? TR : EN;
+    tNodes.forEach(function (n) {
+      var k = n.getAttribute('data-t');
+      var v = (d[k] != null) ? d[k] : EN[k];
+      if (v != null) n.innerHTML = v;
+    });
+    aNodes.forEach(function (n) {
+      var k = n.getAttribute('data-t-alt');
+      var v = (lang === 'tr' && TR[k] != null) ? TR[k] : EN_ALT[k];
+      if (v != null) n.setAttribute('alt', v);
+    });
+    rNodes.forEach(function (n) {
+      var k = n.getAttribute('data-t-aria');
+      var v = (lang === 'tr' && TR[k] != null) ? TR[k] : EN_ARIA[k];
+      if (v != null) n.setAttribute('aria-label', v);
+    });
+    document.title = lang === 'tr' ? TR.docTitle : titleEN;
+    if (metaDesc) metaDesc.setAttribute('content', lang === 'tr' ? TR.docDesc : descEN);
+    langBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false'); });
+    applyLabels(lang);
+    try { localStorage.setItem('cc-lang', lang); } catch (e) {}
+    if (lb && lb.open) refreshLb();
+  }
+
+  langBtns.forEach(function (b) {
+    b.addEventListener('click', function () { apply(b.getAttribute('data-lang')); });
+  });
+
+  // copy the quick-start block
+  var copyBtn = document.getElementById('copyBtn');
+  var cmds = document.getElementById('cmds');
+  var copyTimer;
+  function copyText(t) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
+    return new Promise(function (res, rej) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        ok ? res() : rej(new Error('copy failed'));
+      } catch (e) { rej(e); }
+    });
+  }
+  if (copyBtn && cmds) {
+    copyBtn.addEventListener('click', function () {
+      copyText(cmds.textContent.replace(/^\s+|\s+$/g, '')).then(function () {
+        copyBtn.textContent = cur === 'tr' ? TR.copied : 'Copied ✓';
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(function () { copyBtn.textContent = cur === 'tr' ? TR.copy : EN.copy; }, 1800);
+      }).catch(function () {
+        copyBtn.textContent = cur === 'tr' ? 'Kopyalanamadı' : 'Copy failed';
+      });
+    });
+  }
+
+  // mobile menu
+  var menuBtn = document.getElementById('menuBtn');
+  var mnav = document.getElementById('mnav');
+  if (menuBtn && mnav) {
+    menuBtn.addEventListener('click', function () {
+      var open = mnav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    mnav.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        mnav.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  // initial language
+  var stored = null;
+  try { stored = localStorage.getItem('cc-lang'); } catch (e) {}
+  var initial = (stored === 'tr' || stored === 'en') ? stored
+    : ((navigator.language || 'en').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en');
+  apply(initial);
+})();
+</script>
+</body>
+</html>
