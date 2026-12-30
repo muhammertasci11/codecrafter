@@ -11,3 +11,5 @@ out/
 scratch/
 .superpowers/
 build_output.txt
+android/app/capacitor.build.gradle
+android/capacitor.settings.gradle
